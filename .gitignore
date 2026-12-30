@@ -4,3 +4,14 @@ out/
 target/
 *.class
 .env
+
+# 软件自动备份，不提交
+力扣刷题/backups/
+*.json.tmp
+__pycache__/
+
+# 密钥和本地配置
+*.pem
+*.key
+application-local.yml
+application-prod.yml

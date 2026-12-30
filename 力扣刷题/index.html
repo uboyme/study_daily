@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>力扣刷题</title>
+<style>
+:root{
+  --bg:#e9ede6; --surface:#f5f7f2; --raised:#fbfcf9; --ink:#2a2f2b; --muted:#6a736c; --faint:#98a199; --line:#d5dbd2;
+  --accent:#4a7766; --accent-soft:#dbe7e1; --bad:#a9544b; --bad-soft:#f1dfdb; --ok:#4f7b4c; --ok-soft:#e0ecdc; --warn:#a2731f; --part-soft:#f3e8cf; --to:#7a5c99; --to-soft:#ebe3f2;
+  --code-bg:#edf0ea; --radius:8px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1e1c; --surface:#212624; --raised:#272d2a; --ink:#d5dbd5; --muted:#99a39c; --faint:#6d766f; --line:#343b37;
+  --accent:#86b5a2; --accent-soft:#2a3b34; --bad:#df8f84; --bad-soft:#3e2724; --ok:#8fbf8a; --ok-soft:#263526; --warn:#d9a74e; --part-soft:#3a3020; --to:#bba0d8; --to-soft:#30283a; --code-bg:#1d2220; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1e1c; --surface:#212624; --raised:#272d2a; --ink:#d5dbd5; --muted:#99a39c; --faint:#6d766f; --line:#343b37;
+  --accent:#86b5a2; --accent-soft:#2a3b34; --bad:#df8f84; --bad-soft:#3e2724; --ok:#8fbf8a; --ok-soft:#263526; --warn:#d9a74e; --part-soft:#3a3020; --to:#bba0d8; --to-soft:#30283a; --code-bg:#1d2220; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.75}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 80px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;letter-spacing:.04em;margin-right:8px}
+nav.views{display:flex;gap:4px}
+.vbtn{border:0;background:none;padding:5px 12px;border-radius:var(--radius);cursor:pointer;color:var(--muted)}
+.vbtn[aria-current="page"]{background:var(--surface);color:var(--ink);font-weight:600}
+.spacer{flex:1}
+.status{font-size:12px;color:var(--faint)}
+.btn{border:1px solid var(--line);background:var(--raised);border-radius:var(--radius);padding:5px 12px;cursor:pointer;font-size:14px;line-height:1.5}
+.btn:hover{border-color:var(--faint)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--raised)}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--line)}
+.btn.danger{color:var(--bad)}
+.btn.ok-on{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.btn.bad-on{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.tag.res-timeout{background:var(--to-soft);color:var(--to)}
+.hi.timeout{color:var(--to)}
+.mis{background:var(--bad-soft);border-radius:var(--radius);padding:8px 12px;margin-top:6px}
+.mis .md{background:none;border:0;padding:0;margin:0}
+.mis-edit{display:grid;gap:6px;margin-top:6px}
+.btn.part-on{background:var(--part-soft);color:var(--warn);border-color:var(--warn)}
+.btn.sm{font-size:13px;padding:2px 10px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=text],input[type=number],input[type=search],select,textarea{background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);padding:5px 10px;min-width:0}
+textarea{width:100%;resize:vertical;line-height:1.6}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 12px}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 13px;cursor:pointer;font-size:14px;color:var(--muted)}
+.tab[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.tab .n{font-family:var(--mono);font-size:12px;margin-left:5px;opacity:.8}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.toolbar input[type=search]{flex:1;min-width:160px}
+.group-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:22px 0 6px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}
+.group-h span{font-weight:400;font-size:12px;color:var(--faint)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:6px}
+.q-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 14px;cursor:pointer;align-items:start}
+.q-title{min-width:0;overflow-wrap:anywhere}
+.num{font-family:var(--mono);color:var(--accent);margin-right:6px;font-size:14px}
+.q-meta{font-size:12px;color:var(--faint);white-space:nowrap;text-align:right;line-height:1.9}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px;line-height:1.7;white-space:nowrap}
+.tag.shame{background:var(--bad-soft);color:var(--bad)}
+.tag.star{border:1px solid var(--line);color:var(--muted)}
+.tag.res-ok{background:var(--ok-soft);color:var(--ok)}
+.tag.res-bad{background:var(--bad-soft);color:var(--bad)}
+.tag.res-part{background:var(--part-soft);color:var(--warn)}
+.q-link{color:var(--faint);text-decoration:none;margin-left:6px;font-size:13px}
+.q-link:hover{color:var(--accent)}
+.q-body{border-top:1px dashed var(--line);padding:8px 14px 12px;display:grid;gap:8px}
+details.fold>summary{cursor:pointer;color:var(--muted);font-size:14px;list-style:none;user-select:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸ ";color:var(--faint)}
+details.fold[open]>summary::before{content:"▾ "}
+.kw{background:var(--accent-soft);color:var(--ink);border-radius:var(--radius);padding:6px 10px;margin-top:6px;white-space:pre-wrap}
+.empty-note{color:var(--faint);font-size:13px;margin-top:4px}
+.md{background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin-top:6px;overflow-wrap:anywhere}
+.md h1,.md h2,.md h3,.md h4,.md h5{font-size:15px;margin:12px 0 4px}
+.lesson textarea{font-family:var(--mono);font-size:13px}
+.md p{margin:6px 0}
+.md ul,.md ol{margin:4px 0;padding-left:22px}
+.md blockquote{margin:6px 0;padding:2px 12px;border-left:3px solid var(--line);color:var(--ink)}
+.md pre{background:var(--code-bg);border-radius:6px;padding:10px 12px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.55}
+.md code{font-family:var(--mono);font-size:13px;background:var(--code-bg);border-radius:4px;padding:0 4px}
+.md pre code{background:none;padding:0}
+.md table{border-collapse:collapse;font-size:13px;display:block;overflow-x:auto;margin:6px 0}
+.md th,.md td{border:1px solid var(--line);padding:3px 8px;text-align:left;vertical-align:top}
+.md hr{border:0;border-top:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.actions .sep{flex:1}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0;display:grid;gap:12px}
+.panel h2{font-size:16px;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+label.f input,label.f select{color:var(--ink)}
+.check{display:flex;gap:6px;align-items:center;font-size:14px}
+.hint{font-size:13px;color:var(--faint);margin:0}
+.err{color:var(--bad);font-size:13px}
+.mock-stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin-top:18px}
+.mock-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.clock{font-family:var(--mono);font-size:30px;color:var(--ink);font-variant-numeric:tabular-nums}
+.clock.low{color:var(--warn)} .clock.over{color:var(--bad)}
+.bar{height:4px;background:var(--line);border-radius:2px;margin:12px 0 26px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s linear}
+.mock-q{font-size:21px;font-weight:600;line-height:1.6;margin:0 0 10px;overflow-wrap:anywhere}
+.mock-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:28px;flex-wrap:wrap}
+.cat-counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.cat-counts label{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--raised);border:1px solid var(--line);border-radius:var(--radius);padding:5px 10px;font-size:14px}
+.cat-counts input{width:64px;text-align:right}
+.used{font-family:var(--mono);font-size:12px;color:var(--faint)}
+.qtimer{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tsel{font-size:13px;padding:2px 6px}
+.tclock{font-family:var(--mono);font-size:18px;font-variant-numeric:tabular-nums;min-width:62px}
+.tclock.low{color:var(--warn)} .tclock.over{color:var(--bad)}
+.hist{font-size:12px;color:var(--faint);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.hi{white-space:nowrap} .hi.ok{color:var(--ok)} .hi.bad{color:var(--bad)} .hi.part{color:var(--warn)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-h{text-align:center;font-size:12px;color:var(--faint)}
+.cal-d{border:1px solid var(--line);background:var(--raised);border-radius:6px;min-height:46px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px;font-size:13px;line-height:1.3}
+.cal-d i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.cal-d.lv1{background:var(--accent-soft)} .cal-d.lv2{background:color-mix(in srgb,var(--accent) 30%,var(--raised))} .cal-d.lv3{background:color-mix(in srgb,var(--accent) 50%,var(--raised))}
+.cal-d.today span{font-weight:700;color:var(--accent)}
+.cal-d.sel{outline:2px solid var(--accent);outline-offset:-1px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.lcard{display:grid;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.lcard:hover{border-color:var(--accent)}
+.lc-title{font-weight:600;font-size:16px}
+.lc-quote{font-size:13px;color:var(--muted);line-height:1.6}
+.lc-meta{font-size:12px;color:var(--faint)}
+.lesson{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:10px 0 18px}
+.l-title{font-size:22px;margin:4px 0 10px;line-height:1.4;text-wrap:balance}
+.l-body{border:0;background:none;padding:0;font-size:15.5px;line-height:1.85;max-width:72ch}
+.l-body h3{font-size:17px;margin:22px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+.l-body h4{font-size:15.5px;margin:14px 0 4px}
+.l-body blockquote{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0;padding:6px 12px}
+.l-body table{font-size:13.5px}
+.l-actions{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.sub-h{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.sess.read{background:var(--ok-soft)}
+.sess{background:var(--accent-soft);border-radius:var(--radius);padding:6px 12px;margin:6px 0;font-size:14px}
+.rec-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.rec-row:hover{background:var(--surface)}
+.rec-row .tag{margin-left:0}
+.rec-t{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.rec-q{min-width:0;overflow-wrap:anywhere}
+.rec-sub{display:block;font-size:12px;color:var(--faint)}
+.conflict{position:sticky;top:52px;z-index:6;background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad);border-radius:var(--radius);padding:8px 12px;margin:10px max(16px, calc((100% - 888px) / 2));display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.conflict .btn{color:var(--ink)}
+.chain-tag{display:inline-block;font-size:12px;border-radius:4px;padding:0 8px;margin-left:8px;background:var(--accent-soft);color:var(--accent)}
+.chain-h{margin:22px 0 6px;font-size:14px;font-weight:600;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:4px}
+.chain-h span{font-weight:400;color:var(--muted);margin-left:8px}
+.tag.cut{border:1px dashed var(--faint);color:var(--faint)}
+.tag.open{background:var(--accent);color:#fff}
+.q-edit-host .panel{margin:6px 0 16px;border:1px solid var(--accent)}
+.tag.stuck{background:var(--part-soft);color:var(--warn)}
+.rec-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bad);margin-right:6px;vertical-align:1px}
+.btn.rec-on{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.rec-slot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.rec-slot audio{height:34px;max-width:100%}
+.chain-list{margin:6px 0 0;padding-left:22px;font-size:14px}
+@media (prefers-reduced-motion:no-preference){.rec-dot{animation:recblink 1.2s ease-in-out infinite}}
+@keyframes recblink{50%{opacity:.25}}
+@media (max-width:600px){.q-head{grid-template-columns:1fr}.q-meta{text-align:left}}
+/* 课文目录 */
+.l-body h3,.l-body h4{scroll-margin-top:68px}
+.toc-list{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.5}
+.toc-list li{margin:0}
+.toc-list button{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;color:var(--muted);font:inherit;padding:4px 10px;cursor:pointer;border-radius:0}
+.toc-list button:hover{color:var(--ink);background:var(--surface)}
+.toc-list .lv2 button{padding-left:24px;font-size:12.5px}
+.toc-list button.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.toc-side{display:none}
+.toc-side .toc-h{font-size:12px;color:var(--faint);padding:0 10px 6px;display:flex;justify-content:space-between;align-items:center}
+.toc-side .toc-x{display:none;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px}
+.group-h,.sub-h{scroll-margin-top:68px}
+.toc-fab{position:fixed;right:20px;bottom:76px;z-index:8;height:42px;padding:0 16px;border-radius:21px;border:1px solid var(--line);background:var(--raised);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none}
+.toc-fab:hover{border-color:var(--accent);color:var(--accent)}
+/* 宽度够：目录固定在左侧，正文往右让 */
+@media (min-width:1000px){
+  body.has-toc .wrap, body.has-toc .top-in{margin-left:max(276px, calc((100% - 920px) / 2));margin-right:auto}
+  body.has-toc .toc-side{display:block;position:fixed;top:72px;left:max(16px, calc((100% - 920px) / 2 - 256px));width:240px;max-height:calc(100vh - 96px);overflow:auto;padding:6px 0}
+}
+/* 窄窗口：右下角“目录”按钮，点开从左侧滑出 */
+@media (max-width:999px){
+  body.has-toc .toc-fab{display:block}
+  body.has-toc .toc-side{display:block;position:fixed;top:0;bottom:0;left:0;z-index:20;width:min(300px, 85vw);overflow:auto;padding:14px 4px;background:var(--raised);border-right:1px solid var(--line);box-shadow:4px 0 16px rgba(0,0,0,.2);transform:translateX(-105%);transition:transform .2s}
+  body.has-toc .toc-side.open{transform:none}
+  .toc-side .toc-x{display:block}
+}
+@media (prefers-reduced-motion:reduce){.toc-side{transition:none!important}}
+/* 宽屏折叠：Ctrl+Shift+L 或按钮切换 */
+.toc-fold{display:none;background:none;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:12px;cursor:pointer;padding:1px 8px}
+.toc-fold:hover{color:var(--accent);border-color:var(--accent)}
+.toc-unfold{display:none;position:fixed;left:0;top:84px;z-index:8;border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;background:var(--raised);color:var(--ink);font:inherit;font-size:13px;padding:8px 10px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.toc-unfold:hover{color:var(--accent);border-color:var(--accent)}
+@media (min-width:1000px){
+  .toc-fold{display:inline-block}
+  body.has-toc.toc-collapsed .toc-side{display:none}
+  body.has-toc.toc-collapsed .wrap, body.has-toc.toc-collapsed .top-in{margin-left:auto}
+  body.has-toc.toc-collapsed .toc-unfold{display:block}
+}
+.to-top{position:fixed;right:20px;bottom:24px;z-index:8;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--raised);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none}
+.to-top.show{display:block}
+.to-top:hover{border-color:var(--accent);color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+/* Markdown 编辑器（Vditor） */
+.md img{max-width:100%;border-radius:6px}
+.vd-host{margin-top:4px;text-align:left}
+.vd-host .vditor{border-color:var(--line);border-radius:var(--radius)}
+.vd-host .vditor-toolbar{border-radius:var(--radius) var(--radius) 0 0;padding-left:6px!important}
+.vd-host .vditor-reset{font-family:var(--font);font-size:14.5px;line-height:1.75;color:var(--ink)}
+.vd-host .vditor-reset code,.vd-host .vditor-reset pre{font-family:var(--mono)}
+.lesson .vd-host .vditor-reset{font-size:15px}
+/* 力扣版新增 */
+[hidden]{display:none!important}
+.tag.d-易{background:var(--ok-soft);color:var(--ok)} .tag.d-中{background:var(--part-soft);color:var(--warn)} .tag.d-难{background:var(--bad-soft);color:var(--bad)}
+.tag.list{border:1px solid var(--line);color:var(--muted)}
+.flags{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle}
+.flag{font:inherit;font-size:12px;line-height:1.6;padding:1px 9px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--muted);cursor:pointer}
+.flag:hover{border-color:var(--faint);color:var(--ink)}
+.flag[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--raised)}
+.flag.redo[aria-pressed="true"]{background:var(--part-soft);border-color:var(--warn);color:var(--warn)}
+.gist{background:var(--accent-soft);border-radius:var(--radius);padding:8px 12px;margin-top:6px}
+.gist .cx{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.q{scroll-margin-top:68px}
+.toc-list .lv2{display:none} .toc-list .lv2.show{display:block}
+.toc-list .lv1 button{display:flex;justify-content:space-between;gap:8px} .toc-list .lv1 i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--faint)}
+.toc-list .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:var(--line);vertical-align:1px}
+.toc-list .dot.ok{background:var(--ok)} .toc-list .dot.part{background:var(--warn)} .toc-list .dot.bad{background:var(--bad)} .toc-list .dot.timeout{background:var(--to)}
+</style>
+<link rel="stylesheet" href="/vendor/vditor/dist/index.css">
+<!-- Lute：Markdown 解析内核，阅读页和编辑器共用。加载失败时退回内置的简易渲染 -->
+<script src="/vendor/vditor/dist/js/lute/lute.min.js" id="vditorLuteScript"></script>
+<script src="/vendor/vditor/dist/index.min.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <span class="brand">力扣刷题</span>
+  <nav class="views" id="views">
+    <button class="vbtn" data-view="today">今日</button>
+    <button class="vbtn" data-view="bank">题库</button>
+    <button class="vbtn" data-view="lesson">模板</button>
+    <button class="vbtn" data-view="mock">限时模拟</button>
+    <button class="vbtn" data-view="rec">练习记录</button>
+    <button class="vbtn" data-view="io">导入 / 导出</button>
+  </nav>
+  <span class="spacer"></span>
+  <span class="status" id="status"></span>
+  <button class="btn ghost sm" id="themeBtn">日间 / 夜间</button>
+</div></header>
+<button class="toc-unfold" id="tocUnfold" title="展开目录（Ctrl+Shift+L）">目录 »</button>
+<button class="toc-fab" id="tocFab" aria-label="打开目录">☰ 目录</button>
+<button class="to-top" id="toTop" title="回到顶部" aria-label="回到顶部">↑</button>
+<main class="wrap" id="app"><p class="hint" style="margin-top:24px">正在读取题库…</p></main>
+
+<script>
+"use strict";
+// ================= 数据 =================
+let DB = {version:1, categories:[], questions:[]};
+let saveTimer = null;
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => "q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const DAY = 86400000;
+
+function setStatus(t){ $("#status").textContent = t; }
+// 旧软件里力扣题目的原始顺序，“按题单分组”时照这个排
+const ORIGINAL_ORDER = ["q45742cc76d86","qdca6d18eb1cc","q31327f9d95b6","qe48f22d6e316","qdbe028527a2d","q52696bcea444","qba5823d85af1","q0ac8a3049dc5","qb2c7d78582bb","q3ec8108914e4","q2d3e2287a317","qb7a8fa1f1284","q57ea0b8800c4","q793f8f09653b","q316228b80d58","qdc85e3872e1a","q5e47226c2c58","q7d26d033100b","qc6965a5bc6bc","qd94ebfb48ed1","q4b16089d155b","q06354709e46c","q93f59e948709","qf727d6091657","q5a634ba51db4","qba0608f4e6d8","qb6ebe437bd3e","qc480a9f97e1d","q4e8e9e289ec2","q738d05ba940e","qfcb9734eb839","q9ad8b27fc5f1","qcc1e89c44eea","q9d89c958b927","qd1ea0e70b527","q62413b62bd41","qe59acd33857e","q7e2f9e746146","q182ae7a2d127","qd565fd8b385c","qbbec28d97877","q2953deea1ad1","qfa77f2d3a7c4","qacf5aebc72ca","qfc204941e650","qf6c9af0af8b3","q54c6b00597b8","q9afa0590f57c","q7960045bde1d","qee90d12484da","q24270ef22a54","qca8b7d2df0df","qac2ff031c046","q714c102bc8b5","qe89b2eb54402","qbc1cc0c28ac8","qbdc7d3604deb","qff6e24815c69","q76e71e51b005","qfaa4b014f32b","qe188ebebd442","q3d8849f82674","q9836d655df66","q4478f9514bee","qff7d6a8fb102","q930ab10d3260","q0119f5878a12","q2f5f0dbbc5c2","q0bbb1174b4ea","q7b6457f7a548","q9a2322146c91","qa01298b44486","q2a7144d052ea","q10e1065f44be","q138a788f4f7d","q13cc44224f49","qmv936urjykv7bg","qmvb4qld1e2umgq","qmvb7mjucs5atel","qmvb8z4q6bxkmgb","qmvbvfmrg7zu33a","qmvbw38x5culrc7","qmvc07vhjdyfo2w","qmvc119ira513ha","qmvc2wbjuo0vdto","qmvc306c6s7f7g5","qmvc36zak2296wr","qmvc3o08csimivc","qmvc45ndsi2mbl1","qmvc57gdktns62z","qmvcavehlewxq8w","qmvcc5x5p3ap43z","qmvcdc6l6p3teb5","qmvceet1jpo3ssi","qmvcfhydyw1frnm","qmvcg3cnle08zxo","qmvcgip1sifs125","qmvf3idcgut8lsb","qmvffmdgmwcofvn","qmvjmtjllb0rqhp","qmvjn4x15llft17","qmvnbkbcyehl3ow","qmvnbsb6vctopwp","qmvnfn3htbvynra","qmvngi7b6538qtc","qmvnkajt9n8207n","qmvnkdw6rr13k8h","qmvnl5xc5z0ouuk","qmvnll2lo4c5nr4","qmvntni6tky97v5","qmvnv0vftxgwgpi","qmvnvspp6lw8fsp","qmvnvwews59iqir","qmvnwyf3lq2kruh","qmvozo4jvcgsn6p","qmvp11hj7o9t7aw","qmvp4f1ykjn98tn","qmvq01q1hg1a2i8","qmvq1rfnovqch7e","qmvq55rus10upt7","qmvxpk8qnhyi93z","qmvxsdrh0wcc7v3","qmvxt5j90opbdwm","qmvxuh7in83pnxw","qmvxv9ua5z3n62k","qmvxvzlfz27vckp","qmvxwyuwk4ae8fx","qmvyxf719brsacn","qmvyyxp6tnn7jpc","qmy8g7wg8a2sgdc"];
+async function loadDB(){
+  const r = await fetch("/api/data"); DB = await r.json();
+  DB.categories = DB.categories || [];
+  DB.questions.forEach((q, i) => {
+    if(q.ord == null){ const k = ORIGINAL_ORDER.indexOf(q.id); q.ord = k >= 0 ? k : 10000 + i; }
+    if(q.redo == null){ q.redo = ["148","20","56","200","146","215"].includes(q.text.split(".")[0]); q.today = ["49","15","94"].includes(q.text.split(".")[0]) && dayKey(q.lastReviewed || 0) !== dayKey(Date.now()); }
+    delete q.due;
+  });
+  for (const q of DB.questions) if (q.category && !DB.categories.includes(q.category)) DB.categories.push(q.category);
+}
+// 保存排队执行：上一次保存拿到新版本号后，下一次才发出去，避免自己和自己冲突
+let saveChain = Promise.resolve(), conflicted = false;
+function persist(){
+  if(conflicted){ showConflict(); return; }
+  setStatus("保存中…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { saveTimer = null; saveChain = saveChain.then(doSave); }, 300);
+}
+async function doSave(){
+  if(conflicted) return;
+  try{
+    const r = await fetch("/api/data", {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(DB)});
+    const j = await r.json().catch(() => ({}));
+    if(r.status === 409){ conflicted = true; showConflict(j.error); return; }
+    if(!r.ok) throw new Error(j.error || r.status);
+    if(j.rev) DB._rev = j.rev;
+    setStatus("已保存 " + new Date().toLocaleTimeString("zh-CN", {hour:"2-digit", minute:"2-digit"}));
+  }catch(e){ setStatus("保存失败：" + e.message + "（请确认启动窗口没有关闭）"); }
+}
+// 数据文件在别处被改过（比如脚本更新了课文、另一个标签页保存过）：不覆盖，提示刷新
+function showConflict(msg){
+  setStatus("没有保存：数据已在别处更新");
+  if($("#conflict")) return;
+  const bar = document.createElement("div");
+  bar.id = "conflict"; bar.className = "conflict"; bar.setAttribute("role", "alert");
+  bar.innerHTML = `<span>${esc(msg || "数据文件已在别处被修改")}。为了不覆盖别处的修改，刚才这次操作没有保存。刷新后需要重做这一步。</span><span class="sep" style="flex:1"></span><button class="btn sm" id="conflictReload">刷新页面</button>`;
+  document.body.insertBefore(bar, app);
+  $("#conflictReload").onclick = () => location.reload();
+}
+window.addEventListener("beforeunload", e => { if (saveTimer && $("#status").textContent.startsWith("保存中")) { e.preventDefault(); e.returnValue = ""; } });
+
+function ago(ts){
+  if(!ts) return "未复习";
+  const d0 = new Date(); d0.setHours(0,0,0,0);
+  const n = Math.round((d0.getTime() - new Date(new Date(ts).setHours(0,0,0,0)).getTime()) / DAY);
+  if(n <= 0) return "今天"; if(n === 1) return "昨天"; return n + " 天前";
+}
+function daysSince(ts){ return ts ? (Date.now() - ts) / DAY : Infinity; }
+// 四种结果：ok 会 / part 细节出错（大方向对、细节说错或漏了）/ bad 不会 / timeout 超时作答（倒计时结束自动记）
+const RES = {ok:{label:"会", cls:"ok"}, part:{label:"细节出错", cls:"part"}, bad:{label:"不会", cls:"bad"}, timeout:{label:"超时作答", cls:"timeout"}};
+const resLabel = r => (RES[r] || RES.bad).label, resCls = r => (RES[r] || RES.bad).cls;
+const RANK_RES = r => (r === "bad" || r === "timeout") ? 0 : r === "part" ? 1 : 2;   // 越小越该优先复习
+// 每次标结果记一条：{t 时间, r 结果, m 模式 bank|mock, s 用时秒, sid 模拟场次}
+const needRedo = q => q.lastReviewed && q.lastResult !== "ok";
+function markReview(q, result, extra){
+  const now = Date.now(), e = Object.assign({t: now, r: result, m: "bank"}, extra || {});
+  const h = q.history || [], last = h[h.length - 1];
+  // 同一次练习里改主意（同一场模拟，或 10 分钟内在题库里重标），覆盖上一条而不是多记一次
+  const same = last && last.r !== "timeout" && e.r !== "timeout" && (e.sid ? last.sid === e.sid : (!last.sid && last.m !== "mock" && now - last.t < 10 * 60000));
+  if(same){ if(e.s == null && last.s != null) e.s = last.s; h[h.length - 1] = e; }
+  else { h.push(e); q.reviewCount = (q.reviewCount || 0) + 1; }
+  q.history = h.slice(-200);
+  q.lastReviewed = now; q.lastResult = result;
+  q.today = false;                       // 今天的任务做完了
+  if(result === "ok") q.redo = false;    // 做对了才从“待重做”里拿掉
+  persist();
+}
+const pad2 = n => String(n).padStart(2, "0");
+function dayKey(ts){ const d = new Date(ts); return `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}`; }
+function hm(ts){ const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
+function when(ts){
+  if(!ts) return "未复习";
+  const d = new Date(ts), now = new Date();
+  const date = d.getFullYear() === now.getFullYear() ? `${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}` : dayKey(ts);
+  return `${date} ${hm(ts)}`;
+}
+function mmss(sec){ sec = Math.max(0, Math.round(sec)); return pad2(Math.floor(sec / 60)) + ":" + pad2(sec % 60); }
+
+// ================= 极简 Markdown（Lute 加载失败时的后备） =================
+function inline(s){
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return s;
+}
+function isCodeLine(x){
+  const t = x.trim();
+  if(!t || /^[|>#]/.test(t) || /^[-*+]\s/.test(t)) return false;
+  return /[;{}]\s*(\/\/.*)?$/.test(t) || /^\}/.test(t) ||
+    /^(public|private|protected|static|final|class|interface|import|package|return|if\s*\(|else\b|for\s*\(|while\s*\(|switch\s*\(|case\s|try\b|catch\s*\(|new\s|int\s|long\s|double\s|boolean\s|char\s|String\s|List<|Map<|Set<|Deque<|Queue<|def\s|@\w+)/.test(t);
+}
+function mdLite(src){
+  const lines = String(src || "").replace(/\r/g, "").split("\n");
+  let out = [], i = 0;
+  while(i < lines.length){
+    let l = lines[i];
+    if(/^\s*```/.test(l)){
+      const buf = []; i++;
+      while(i < lines.length && !/^\s*```/.test(lines[i])) buf.push(lines[i++]);
+      i++; out.push("<pre><code>" + esc(buf.join("\n")) + "</code></pre>"); continue;
+    }
+    if(/^\s*$/.test(l)){ i++; continue; }
+    // 没写 ``` 的代码：连续几行像代码，就按代码块显示，保留缩进
+    if(isCodeLine(l)){
+      let j = i, codeN = 0, textN = 0;
+      while(j < lines.length){
+        const x = lines[j];
+        if(/^\s*$/.test(x)){ if(j + 1 < lines.length && (isCodeLine(lines[j + 1]) || /^\s+\S/.test(lines[j + 1]))){ j++; continue; } break; }
+        if(isCodeLine(x)) codeN++; else if(/^\s+\S/.test(x)) textN++; else break;
+        j++;
+      }
+      if(codeN >= 3 && codeN / (codeN + textN) >= 0.6){
+        out.push("<pre><code>" + esc(lines.slice(i, j).join("\n").replace(/\s+$/, "")) + "</code></pre>"); i = j; continue;
+      }
+    }
+    let m;
+    if((m = l.match(/^(#{1,6})\s+(.*)$/))){ const tag = m[1].length <= 2 ? "h3" : "h4"; out.push(`<${tag}>${inline(m[2])}</${tag}>`); i++; continue; }
+    if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){ out.push("<hr>"); i++; continue; }
+    if(/^\s*\|.*\|\s*$/.test(l)){
+      const rows = [];
+      while(i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) rows.push(lines[i++]);
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      let html = "<table>";
+      rows.forEach((r, k) => {
+        if(/^[\s|:\-]+$/.test(r)) return;
+        const tag = k === 0 ? "th" : "td";
+        html += "<tr>" + cells(r).map(c => `<${tag}>${inline(c)}</${tag}>`).join("") + "</tr>";
+      });
+      out.push(html + "</table>"); continue;
+    }
+    if(/^\s*>/.test(l)){
+      const buf = [];
+      while(i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, ""));
+      out.push("<blockquote>" + mdLite(buf.join("\n")) + "</blockquote>"); continue;
+    }
+    if(/^\s*([-*+]|\d+[.)])\s+/.test(l)){
+      const ordered = /^\s*\d+[.)]/.test(l), buf = [];
+      while(i < lines.length && /^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) buf.push(lines[i++].replace(/^\s*([-*+]|\d+[.)])\s+/, ""));
+      const t = ordered ? "ol" : "ul";
+      out.push(`<${t}>` + buf.map(b => `<li>${inline(b)}</li>`).join("") + `</${t}>`); continue;
+    }
+    const buf = [];
+    while(i < lines.length && !/^\s*$/.test(lines[i]) && !/^\s*(```|#{1,6}\s|>|\||([-*+]|\d+[.)])\s)/.test(lines[i])) buf.push(lines[i++]);
+    if(!buf.length){ buf.push(lines[i++]); }
+    out.push("<p>" + buf.map(b => { const m = b.match(/^[ \t]+/); return (m ? m[0].replace(/\t/g, "    ").replace(/ /g, "&nbsp;") : "") + inline(b.slice(m ? m[0].length : 0)); }).join("<br>") + "</p>");
+  }
+  return out.join("");
+}
+
+// ================= Markdown 渲染（Lute，和编辑器同一个内核） =================
+// 旧内容的两个习惯写法要先处理成标准 Markdown，显示效果才和以前一样：
+// 1. 没写 ``` 的代码：连续几行像代码，就补上 ```
+// 2. 中文标点挨着 **（如“**为什么？**如下”），CommonMark 不认加粗；在 ** 内侧补零宽空格（Lute 自己粘贴 HTML 时也这么做），保存时再去掉
+const ZW = "\u200b";
+const FENCE = /^\s*```/;
+const BLOCK_START = /^\s*(#{1,6}\s|```|>|\||[-*+]\s|\d+[.)]\s|-{3,}\s*$|\*{3,}\s*$)/;
+function fenceBareCode(lines){
+  const out = []; let i = 0, inFence = false;
+  while(i < lines.length){
+    const l = lines[i];
+    if(FENCE.test(l)){ inFence = !inFence; out.push(l); i++; continue; }
+    const prev = i ? lines[i - 1] : "";
+    if(!inFence && isCodeLine(l) && (!i || /^\s*$/.test(prev) || BLOCK_START.test(prev))){
+      let j = i, codeN = 0, textN = 0;
+      while(j < lines.length){
+        const x = lines[j];
+        if(/^\s*$/.test(x)){ if(j + 1 < lines.length && (isCodeLine(lines[j + 1]) || /^\s+\S/.test(lines[j + 1]))){ j++; continue; } break; }
+        if(isCodeLine(x)) codeN++; else if(/^\s+\S/.test(x)) textN++; else break;
+        j++;
+      }
+      if(codeN >= 3 && codeN / (codeN + textN) >= 0.6){
+        if(out.length && !/^\s*$/.test(out[out.length - 1])) out.push("");
+        out.push("```", ...lines.slice(i, j).map(x => x.replace(/\s+$/, "")), "```", "");
+        i = j; continue;
+      }
+    }
+    out.push(l); i++;
+  }
+  return out;
+}
+const PUNCT = /[\p{P}\p{S}]/u;
+function cjkBold(l){
+  return l.replace(/(\S)\*\*\*\*(?=\S)/g, "$1**" + ZW + "**").replace(/\*\*([^*\n]+?)\*\*/g, (m, t) => {
+    const lead = t.match(/^\s*/)[0], trail = t.match(/\s*$/)[0];
+    t = t.trim(); if(!t) return m;
+    if(t[0] !== ZW && PUNCT.test(t[0])) t = ZW + t;
+    if(t[t.length - 1] !== ZW && PUNCT.test(t[t.length - 1])) t = t + ZW;
+    return lead + "**" + t + "**" + trail;
+  });
+}
+// 逐行处理，跳过 ``` 代码块
+function mapLines(src, fn){
+  let inFence = false;
+  return fenceBareCode(String(src || "").replace(/\r/g, "").split("\n"))
+    .map(l => { if(FENCE.test(l)){ inFence = !inFence; return l; } return inFence ? l : fn(l); }).join("\n");
+}
+// 阅读页：另外把不认识的 < 转义（行内代码除外），避免 List<String> 被当成 HTML 吞掉
+const OK_TAG = /^<\/?(br|img|sub|sup|kbd|mark|u|s|details|summary)\b/i;
+const escLt = l => l.split(/(`[^`]*`)/).map((seg, k) => k % 2 ? seg : seg.replace(/<[^<]*/g, m => OK_TAG.test(m) ? m : "&lt;" + m.slice(1))).join("");
+const prepMd = src => mapLines(src, l => cjkBold(escLt(l)));
+const prepEdit = src => mapLines(src, cjkBold);
+const unZw = s => String(s || "").replace(/\*\*\u200b/g, "**").replace(/\u200b\*\*/g, "**");
+function setupLute(L){ L.SetIndentCodeBlock(false); L.SetInlineMath(false); L.SetGFMStrikethrough1(false); L.SetUnorderedListMarker("-"); return L; }
+let LUTE;
+function md(src){
+  if(LUTE === undefined) LUTE = window.Lute ? setupLute(Lute.New()) : null;
+  if(!LUTE) return mdLite(src);
+  // 标题和以前一样压成两级：# ## → h3，### 及以下 → h4（课文目录按这两级生成）
+  return LUTE.Md2HTML(prepMd(src)).replace(/<(\/?)h([1-6])\b/g, (_, s, n) => `<${s}h${n <= 2 ? 3 : 4}`);
+}
+
+// ================= Markdown 编辑器（Vditor） =================
+// 页面里的 <textarea data-md> 会被自动换成 Vditor；textarea 隐藏起来继续存值，原来读 .value 的保存逻辑不用改。
+// 没动过编辑器就保存，存的还是原文，不会被编辑器重新排版。
+const VD_CDN = "/vendor/vditor";
+const VD_MODE_KEY = "rv-editor-mode";
+const isDark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+async function uploadImages(vd, files){
+  for(const f of files){
+    if(!/^image\//.test(f.type)){ setStatus("只能插入图片"); continue; }
+    try{
+      const r = await fetch("/api/upload", {method: "POST", headers: {"Content-Type": f.type}, body: f});
+      const j = await r.json();
+      if(!r.ok) throw new Error(j.error || r.status);
+      const alt = (f.name || "").replace(/\.[^.]+$/, "").replace(/[[\]]/g, "");
+      vd.insertValue(`![${!alt || alt === "image" ? "图片" : alt}](${j.url})\n`);
+    }catch(e){ setStatus("图片上传失败：" + e.message); }
+  }
+  return null;
+}
+function upgradeEditor(ta){
+  if(ta.dataset.vd || !window.Vditor) return;
+  ta.dataset.vd = "1";
+  const host = document.createElement("div"); host.className = "vd-host";
+  ta.after(host); ta.hidden = true;
+  const dark = isDark(), focus = document.activeElement === ta || ta.hasAttribute("data-focus");
+  let ready = false, mode = "wysiwyg";
+  try{ mode = localStorage.getItem(VD_MODE_KEY) || mode; }catch(e){}
+  const vd = new Vditor(host, {
+    mode, lang: "zh_CN", cdn: VD_CDN, value: "", cache: {enable: false}, icon: "ant",
+    minHeight: Math.max(140, (+ta.getAttribute("rows") || 6) * 26), placeholder: ta.placeholder || "",
+    theme: dark ? "dark" : "classic",
+    toolbar: ["headings", "bold", "italic", "strike", "|", "list", "ordered-list", "check", "quote", "|", "code", "inline-code", "table", "link", "upload", "|", "undo", "redo", "|", "edit-mode", "fullscreen"],
+    toolbarConfig: {pin: false},
+    preview: {
+      theme: {current: dark ? "dark" : "light", path: VD_CDN + "/dist/css/content-theme"},
+      hljs: {style: dark ? "github-dark" : "github"}, math: {inlineDigit: false},
+      markdown: {autoSpace: false, fixTermTypo: false, toc: false, mark: false},
+    },
+    upload: {accept: "image/*", multiple: true, handler: files => uploadImages(vd, files)},
+    input: v => { if(ready) ta.value = unZw(v); },
+    after: () => {
+      setupLute(vd.vditor.lute);
+      vd.setValue(prepEdit(ta.value), true);
+      ready = true;
+      if(focus) vd.focus();
+      // 记住上次用的编辑模式（所见即所得 / 即时渲染 / 分屏源码）
+      host.addEventListener("click", e => {
+        const b = e.target.closest("[data-mode]"); if(!b) return;
+        try{ localStorage.setItem(VD_MODE_KEY, b.dataset.mode); }catch(err){}
+      });
+    },
+  });
+  ta._vd = vd;
+}
+function upgradeEditors(root){ (root || document).querySelectorAll("textarea[data-md]:not([data-vd])").forEach(upgradeEditor); }
+new MutationObserver(() => { if(window.Vditor) upgradeEditors(app); }).observe(app, {childList: true, subtree: true});
+window.addEventListener("load", () => upgradeEditors(app));
+// 后备：编辑器没加载出来时，往 Markdown 输入框里粘贴网页内容（大模型回答里的表格、加粗、代码等），先转成 Markdown 再插入
+document.addEventListener("paste", e => {
+  const ta = e.target.closest && e.target.closest("textarea[data-md]");
+  const html = e.clipboardData && e.clipboardData.getData("text/html");
+  if(!ta || !html || !window.Lute || !/<(table|strong|b|em|pre|code|h[1-6]|ul|ol|blockquote)\b/i.test(html)) return;
+  e.preventDefault();
+  const text = unZw(setupLute(Lute.New()).HTML2Md(html)).trim();
+  ta.setRangeText(text, ta.selectionStart, ta.selectionEnd, "end");
+  ta.dispatchEvent(new Event("input", {bubbles: true}));
+});
+
+// ================= 界面状态 =================
+const UI = {
+  view: "today", lesson: null, lessonEdit: false, tab: "全部", groupBy: "list", diff: "", search: "", sort: "default", open: new Set(),
+  editing: null, bulk: false, misEdit: null, timers: {}, recMonth: null, recDay: null,
+  mock: null,
+};
+try{ const g = localStorage.getItem("lc-group"); if(g === "topic" || g === "list") UI.groupBy = g; }catch(e){}
+try{ const t = localStorage.getItem("rv-theme"); if(t) document.documentElement.dataset.theme = t; }catch(e){}
+$("#themeBtn").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try{ localStorage.setItem("rv-theme", next); }catch(e){}
+};
+document.querySelectorAll(".vbtn").forEach(b => b.onclick = () => { if(UI.mock && UI.mock.phase === "run"){ if(!confirmLeave()) return; clearInterval(UI.mock.timer); recRelease(); speakStop(); UI.mock = null; } UI.view = b.dataset.view; if(UI.view === "lesson") UI.lesson = null; render(); });
+function confirmLeave(){ return confirm("模拟面试还没结束，确定离开吗？"); }
+
+// ================= 地址栏路由 + 滚动位置 =================
+// 当前页面写进网址 # 后面：刷新、后退都能回到原处；每个页面的滚动位置单独记住
+const VIEWS = ["today", "lesson", "bank", "mock", "rec", "io"];
+function routeHash(){
+  if(UI.view === "lesson") return UI.lesson ? "#lesson/" + encodeURIComponent(UI.lesson) : "#lesson";
+  if(UI.view === "bank") return "#bank/" + encodeURIComponent(UI.tab);
+  return "#" + UI.view;
+}
+function applyHash(){
+  const parts = location.hash.replace(/^#/, "").split("/").map(x => { try{ return decodeURIComponent(x); }catch(e){ return x; } });
+  const v = parts[0];
+  if(!VIEWS.includes(v)) return;
+  UI.view = v;
+  if(v === "lesson"){ UI.lesson = parts[1] && (DB.lessons || []).some(x => x.id === parts[1]) ? parts[1] : null; UI.lessonEdit = false; }
+  if(v === "bank" && parts[1] && TABS.includes(parts[1])) UI.tab = parts[1];
+}
+let SCROLL = {};
+try{ SCROLL = JSON.parse(localStorage.getItem("rv-scroll") || "{}") || {}; }catch(e){ SCROLL = {}; }
+let lastRoute = null, scrollSaveT = null, fromPop = false;
+function saveScroll(route){
+  if(!route) return;
+  SCROLL[route] = Math.round(window.scrollY);
+  try{ localStorage.setItem("rv-scroll", JSON.stringify(SCROLL)); }catch(e){}
+}
+function restoreScroll(route){
+  const y = SCROLL[route] || 0;
+  window.scrollTo(0, y);
+  requestAnimationFrame(() => { if(routeHash() === route) window.scrollTo(0, y); });
+}
+window.addEventListener("scroll", () => {
+  clearTimeout(scrollSaveT);
+  scrollSaveT = setTimeout(() => saveScroll(lastRoute), 200);
+  updateToc(); updateToTop();
+}, {passive: true});
+// 刷新、关页面前再记一次（滚动后 200 毫秒内就刷新也不丢）
+window.addEventListener("pagehide", () => saveScroll(lastRoute));
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden") saveScroll(lastRoute); });
+window.addEventListener("popstate", () => {
+  if(UI.mock && UI.mock.phase === "run"){
+    if(!confirmLeave()){ history.pushState(null, "", lastRoute); return; }
+    clearInterval(UI.mock.timer); recRelease(); speakStop(); UI.mock = null;
+  }
+  fromPop = true; applyHash(); render();
+});
+function updateToTop(){ const b = $("#toTop"); if(b) b.classList.toggle("show", window.scrollY > 600); }
+$("#toTop").onclick = () => window.scrollTo({top: 0, behavior: "smooth"});
+// 目录折叠：宽屏收起侧栏、正文回到居中；窄屏就是开关抽屉。状态记在本机
+let tocCollapsed = false;
+try{ tocCollapsed = localStorage.getItem("rv-toc-collapsed") === "1"; }catch(e){}
+document.body.classList.toggle("toc-collapsed", tocCollapsed);
+function setTocCollapsed(v){
+  tocCollapsed = v;
+  document.body.classList.toggle("toc-collapsed", v);
+  try{ localStorage.setItem("rv-toc-collapsed", v ? "1" : "0"); }catch(e){}
+  if(!v) updateToc();
+}
+function toggleToc(){
+  const sd = $("#tocSide"); if(!sd) return;
+  if(matchMedia("(min-width:1000px)").matches) setTocCollapsed(!tocCollapsed);
+  else { sd.classList.toggle("open"); updateToc(); }
+}
+$("#tocUnfold").onclick = () => setTocCollapsed(false);
+app.addEventListener("click", e => { if(e.target.closest("#tocFold")) setTocCollapsed(true); });
+document.addEventListener("keydown", e => {
+  if(e.target.closest && e.target.closest(".vditor")) return; // Ctrl+Shift+L 在编辑器表格里是左对齐
+  if(e.ctrlKey && e.shiftKey && !e.altKey && e.code === "KeyL" && $("#tocSide")){ e.preventDefault(); toggleToc(); }
+});
+$("#tocFab").onclick = e => { e.stopPropagation(); const sd = $("#tocSide"); if(sd){ sd.classList.toggle("open"); updateToc(); } };
+document.addEventListener("click", e => { const sd = $("#tocSide"); if(sd && sd.classList.contains("open") && !e.target.closest("#tocSide, #tocFab")) sd.classList.remove("open"); });
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ const sd = $("#tocSide"); sd && sd.classList.remove("open"); } });
+
+function render(){
+  const route = routeHash(), changed = route !== lastRoute;
+  if(changed && lastRoute){ clearTimeout(scrollSaveT); saveScroll(lastRoute); }
+  if(changed){
+    if(fromPop || !lastRoute) history.replaceState(null, "", route);
+    else history.pushState(null, "", route);
+  }
+  fromPop = false;
+  lastRoute = route;
+  renderView();
+  document.body.classList.toggle("has-toc", !!$("#tocSide"));
+  if(changed) restoreScroll(route);
+  updateToTop();
+}
+function renderView(){
+  if(UI.view !== "bank" && UI.view !== "rec" && UI.view !== "lesson" && UI.view !== "today") for(const id of Object.keys(UI.timers)) stopTimer(id);
+  document.querySelectorAll(".vbtn").forEach(b => b.setAttribute("aria-current", b.dataset.view === UI.view ? "page" : "false"));
+  if(UI.view === "today") renderToday();
+  else if(UI.view === "bank") renderBank();
+  else if(UI.view === "mock") renderMock();
+  else if(UI.view === "rec") renderRecords();
+  else if(UI.view === "lesson") renderLessons();
+  else renderIO();
+}
+
+// ================= 题库 =================
+const TABS = ["全部", "待重做", "没做对", "没做过", "已掌握", "耻辱题"];
+function inTab(q, t){
+  t = t || UI.tab;
+  if(t === "待重做") return q.redo;
+  if(t === "没做对") return needRedo(q);
+  if(t === "没做过") return !q.lastReviewed;
+  if(t === "已掌握") return q.lastResult === "ok";
+  if(t === "耻辱题") return q.shame;
+  return true;
+}
+function matchSearch(q){
+  if(!UI.search) return true;
+  const s = UI.search.toLowerCase();
+  return [q.text, q.keywords, q.mistakes, q.section, q.topic, q.gist].some(v => String(v || "").toLowerCase().includes(s));
+}
+function sorted(list){
+  const a = [...list];
+  if(UI.sort === "oldest") a.sort((x, y) => (x.lastReviewed || 0) - (y.lastReviewed || 0));
+  else if(UI.sort === "bad") a.sort((x, y) => (x.lastResult ? RANK_RES(x.lastResult) : 3) - (y.lastResult ? RANK_RES(y.lastResult) : 3) || (x.lastReviewed || 0) - (y.lastReviewed || 0));
+  return a;
+}
+const NO_TOPIC = "未分专题";
+function topicOrder(){ const t = DB.topics || []; return [...t, ...new Set(DB.questions.map(q => q.topic || NO_TOPIC).filter(x => !t.includes(x)))]; }
+function groupsFor(list){
+  const groups = new Map();
+  if(UI.sort !== "default"){ groups.set("", list); return groups; }
+  const keyOf = q => UI.groupBy === "list" ? (q.section || "没有题单") : (q.topic || NO_TOPIC);
+  if(UI.groupBy === "topic") for(const t of topicOrder()) groups.set(t, []);
+  else { for(const t of ["Hot100", "字节高频", "腾讯手撕", "自己加的"]) groups.set(t, []); list = [...list].sort((a, b) => a.ord - b.ord); }
+  for(const q of list){ const k = keyOf(q); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(q); }
+  for(const [k, v] of [...groups]) if(!v.length) groups.delete(k);
+  return groups;
+}
+function renderBank(){
+  let list = sorted(DB.questions.filter(q => inTab(q)).filter(q => !UI.diff || q.diff === UI.diff).filter(matchSearch));
+  const groups = groupsFor(list), opt = (v, l, cur) => `<option value="${v}"${v === cur ? " selected" : ""}>${l}</option>`;
+  let html = `<div class="tabs">${TABS.map(t => `<button class="tab" data-tab="${esc(t)}" aria-pressed="${t === UI.tab}">${esc(t)}<span class="n">${DB.questions.filter(q => inTab(q, t)).length}</span></button>`).join("")}</div>
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="搜题号、题目、关键词、思路" aria-label="搜索题目" value="${esc(UI.search)}">
+    <select id="groupBy" aria-label="分组方式">${opt("list", "按题单分组", UI.groupBy)}${opt("topic", "按专题分组", UI.groupBy)}</select>
+    <select id="diff" aria-label="难度">${opt("", "全部难度", UI.diff)}${opt("易", "简单", UI.diff)}${opt("中", "中等", UI.diff)}${opt("难", "困难", UI.diff)}</select>
+    <select id="sort" aria-label="排序">${opt("default", "按原来的顺序", UI.sort)}${opt("oldest", "最久没复习优先", UI.sort)}${opt("bad", "没做对的优先", UI.sort)}</select>
+    <button class="btn primary" id="addBtn">添加题目</button>
+  </div>
+  <div id="editor"></div>`;
+  if(!list.length) html += `<p class="hint" style="margin-top:20px">${UI.search ? "没有匹配的题目，换个关键词试试。" : UI.tab === "耻辱题" ? "真实面试里没写出来的题，展开后点“标为耻辱题”，会收在这里。" : "这里暂时没有题目。"}</p>`;
+  let gi = 0;
+  for(const [g, qs] of groups){
+    if(g) html += `<div class="group-h" id="g-${gi++}">${esc(g)}<span>${qs.length} 题 · 已掌握 ${qs.filter(q => q.lastResult === "ok").length}</span></div>`;
+    html += qs.map(qHTML).join("");
+  }
+  if(list.length && UI.sort === "default") html += tocShell("题目目录");
+  app.innerHTML = html;
+  app.querySelectorAll(".tab").forEach(b => b.onclick = () => { UI.tab = b.dataset.tab; UI.open.clear(); render(); });
+  const s = $("#search"); let composing = false;
+  const doSearch = () => { UI.search = s.value; const pos = s.selectionStart; render(); const n = $("#search"); n.focus(); n.setSelectionRange(pos, pos); };
+  s.addEventListener("compositionstart", () => composing = true);
+  s.addEventListener("compositionend", () => { composing = false; doSearch(); });
+  s.oninput = () => { if(!composing) doSearch(); };
+  $("#sort").onchange = e => { UI.sort = e.target.value; render(); };
+  $("#groupBy").onchange = e => { UI.groupBy = e.target.value; try{ localStorage.setItem("lc-group", UI.groupBy); }catch(err){} render(); };
+  $("#diff").onchange = e => { UI.diff = e.target.value; render(); };
+  $("#addBtn").onclick = () => { UI.editing = "new"; UI.bulk = false; renderEditor(); };
+  bindQuestions(app);
+  renderEditor();
+  buildBankToc(groups);
+}
+function tocShell(label){
+  return `<nav class="toc-side" id="tocSide" aria-label="${label}"><div class="toc-h"><span>${label}</span><button type="button" class="toc-fold" id="tocFold" title="折叠目录（Ctrl+Shift+L）">« 折叠</button><button type="button" class="toc-x" id="tocX" aria-label="关闭目录">×</button></div><ol class="toc-list"></ol></nav>`;
+}
+// 题库目录：一级是专题，滚动到哪个专题就展开哪个专题的题目；点题目直接展开并跳过去
+function buildBankToc(groups){
+  TOC = [];
+  const side = $("#tocSide"); if(!side) return;
+  let gi = 0, html = "";
+  for(const [g, qs] of groups){
+    const id = "g-" + gi;
+    TOC.push({get el(){ return document.getElementById(id); }, lv: 1, g: gi});
+    html += `<li class="lv1"><button type="button" data-toc="${TOC.length - 1}"><span>${esc(g)}</span><i>${qs.filter(q => q.lastResult === "ok").length}/${qs.length}</i></button></li>`;
+    for(const q of qs){
+      TOC.push({get el(){ return app.querySelector(`.q[data-id="${q.id}"]`); }, lv: 2, g: gi, q});
+      html += `<li class="lv2" data-g="${gi}"><button type="button" data-toc="${TOC.length - 1}"><span class="dot${q.lastResult ? " " + resCls(q.lastResult) : ""}"></span>${esc(q.text)}</button></li>`;
+    }
+    gi++;
+  }
+  side.querySelector(".toc-list").innerHTML = html;
+  side.querySelectorAll("[data-toc]").forEach(b => b.onclick = () => {
+    const t = TOC[+b.dataset.toc]; if(!t) return;
+    if(t.q && !UI.open.has(t.q.id)){ UI.open.add(t.q.id); rerenderOne(t.el, t.q); }
+    t.el.scrollIntoView({block: "start"});
+    side.classList.remove("open"); updateToc();
+  });
+  $("#tocX").onclick = () => side.classList.remove("open");
+  updateToc();
+}
+
+// ================= 今日 =================
+// 只显示手动点了按钮的题
+function renderToday(){
+  const today = dayKey(Date.now()), byOrd = (a, b) => a.ord - b.ord, Q = DB.questions;
+  const todo = Q.filter(q => q.today).sort(byOrd), redo = Q.filter(q => q.redo && !q.today).sort(byOrd);
+  const done = Q.filter(q => !q.today && !q.redo && (q.history || []).some(e => dayKey(e.t) === today)).sort((a, b) => a.lastReviewed - b.lastReviewed);
+  const sec = (t, qs, empty) => `<div class="group-h">${t}<span>${qs.length} 题</span></div>${qs.length ? qs.map(qHTML).join("") : `<p class="hint">${empty}</p>`}`;
+  app.innerHTML = sec("今日要完成", todo, "还没安排。去题库里，在题目右边点“今日”。") + sec("待重做", redo, "没有待重做的题。") + (done.length ? sec("今天做完的", done, "") : "");
+  bindQuestions(app);
+}
+function titleHTML(q){
+  const m = q.category === "力扣" ? q.text.match(/^(\d+|LCR \d+)\.\s*(.*)$/) : null;
+  let t = m ? `<span class="num">${esc(m[1])}</span>${esc(m[2])}` : esc(q.text);
+  if(q.link) t += `<a class="q-link" href="${esc(q.link)}" target="_blank" rel="noopener" title="打开题目链接">↗</a>`;
+  if(q.diff) t += `<span class="tag d-${esc(q.diff)}">${{易:"简单", 中:"中等", 难:"困难"}[q.diff] || esc(q.diff)}</span>`;
+  if(q.section && q.section !== "Hot100") t += `<span class="tag list">${esc(q.section)}</span>`;
+  if(q.shame) t += `<span class="tag shame">耻辱题</span>`;
+  if(q.star) t += `<span class="tag star">高频</span>`;
+  if(q.level === "开口") t += `<span class="tag open" title="每段经历的开场问题，先背 30 秒骨架">开口题 · 必背</span>`;
+  if(q.level === "细节") t += `<span class="tag cut" title="真实面试很少问到，查着用，不进模拟面试">低频细节</span>`;
+  const n = chainOf(q).length;
+  if(n) t += `<span class="tag star" title="模拟面试勾选“追问链模式”时，答完这题会接着追问">追问 ${n} 层</span>`;
+  return t;
+}
+// 追问链：q.followups 是按顺序排列的追问题 id
+function chainOf(q){ return (q.followups || []).map(id => DB.questions.find(x => x.id === id)).filter(Boolean); }
+function metaHTML(q){
+  const res = q.lastResult ? `<span class="tag res-${resCls(q.lastResult)}">${resLabel(q.lastResult)}</span>` : "";
+  const last = q.lastReviewed ? `上次 ${when(q.lastReviewed)}` : "没标过结果";
+  return `<span title="${q.lastReviewed ? esc(ago(q.lastReviewed)) : ""}">${last}</span>${res}`;
+}
+function historyHTML(q){
+  const h = q.history || [];
+  if(!h.length) return `<div class="hist">还没有复习记录。标“会”“细节出错”或“不会”后会记在这里。</div>`;
+  const items = h.slice().reverse().slice(0, 12).map(e => `<span class="hi ${resCls(e.r)}">${when(e.t)} ${resLabel(e.r)}${e.m === "mock" ? " · 模拟" : ""}${e.s != null ? " · " + mmss(e.s) : ""}</span>`).join("");
+  return `<div class="hist">复习 ${h.length} 次：${items}${h.length > 12 ? `<span class="hi">…</span>` : ""}</div>`;
+}
+function timerHTML(q){
+  const T = UI.timers[q.id];
+  const def = q.category === "力扣" ? 900 : 90;
+  if(!T) return `<span class="qtimer"><select class="tsel" data-tsel aria-label="倒计时时长">${[[60,"1 分钟"],[90,"1分30秒"],[120,"2 分钟"],[180,"3 分钟"],[300,"5 分钟"],[600,"10 分钟"],[900,"15 分钟"],[1200,"20 分钟"],[1500,"25 分钟"],[1800,"30 分钟"]].map(([v, l]) => `<option value="${v}"${v === def ? " selected" : ""}>${l}</option>`).join("")}</select><button class="btn sm" data-act="tstart">开始计时</button></span>`;
+  const left = T.limit - T.elapsed;
+  return `<span class="qtimer"><span class="tclock${left <= 0 ? " over" : left <= T.limit * 0.25 ? " low" : ""}" id="tc-${q.id}">${left <= 0 ? "时间到" : mmss(left)}</span><button class="btn sm" data-act="tpause">${T.paused ? "继续" : "暂停"}</button><button class="btn ghost sm" data-act="tstop">停止</button></span>`;
+}
+function foldsHTML(q){
+  const misEditing = UI.misEdit === q.id;
+  return `${q.gist ? `<details class="fold"><summary>一句话思路和复杂度</summary><div class="gist">${esc(q.gist)}<span class="cx">时间 ${esc(q.time || "")}　空间 ${esc(q.space || "")}</span></div></details>` : ""}
+    <details class="fold"><summary>关键词提示</summary>${q.keywords ? `<div class="kw">${esc(q.keywords)}</div>` : `<div class="empty-note">还没写关键词，点“编辑”补上。</div>`}</details>
+    <details class="fold fold-mis"${misEditing ? " open" : ""}><summary>我的错误回答${q.mistakes ? "" : "（还没记录）"}</summary>
+      ${misEditing ? `<div class="mis-edit"><textarea data-misbox data-md rows="6" placeholder="写下思路上的错误和错误的解答过程，比如：把 TCP 握手说成了 HTTP 的；Lua 返回 -1 时也发了 MQ……">${esc(q.mistakes || "")}</textarea>
+        <div class="actions"><span class="sep"></span><button class="btn sm" data-mis="cancel">取消</button><button class="btn primary sm" data-mis="save">保存</button></div></div>`
+      : `${q.mistakes ? `<div class="mis"><div class="md">${md(q.mistakes)}</div></div>` : `<div class="empty-note">答错或细节出错后，把错误的思路和解答过程记下来，下次先看这里避坑。</div>`}
+        <div class="actions" style="margin-top:6px"><button class="btn ghost sm" data-mis="edit">${q.mistakes ? "修改错误回答" : "记录错误回答"}</button></div>`}
+    </details>
+    <details class="fold"><summary>显示答案</summary>${q.answer ? `<div class="md">${md(q.answer)}</div>` : `<div class="empty-note">还没写答案。</div>`}</details>${chainOf(q).length ? `
+    <details class="fold"><summary>追问链（${chainOf(q).length} 层）</summary><ol class="chain-list">${chainOf(q).map(f => `<li>${esc(f.text)}</li>`).join("")}</ol></details>` : ""}${(q.variants || []).length ? `
+    <details class="fold"><summary>同类问法（${q.variants.length}）</summary><ul class="chain-list">${q.variants.map(v => `<li>${esc(v.text)}${v.src ? ` <span class="tag cut">${esc(v.src)}</span>` : ""}</li>`).join("")}</ul></details>` : ""}`;
+}
+function qHTML(q){
+  const open = UI.open.has(q.id);
+  return `<div class="q" data-id="${q.id}">
+    <div class="q-head" data-toggle><div class="q-title">${titleHTML(q)}</div><div class="q-meta">${metaHTML(q)}<span class="flags"><button type="button" class="flag redo" data-flag="redo" aria-pressed="${!!q.redo}" title="${q.redo ? "取消待重做" : "加入待重做"}">待重做</button><button type="button" class="flag" data-flag="today" aria-pressed="${!!q.today}" title="${q.today ? "从今日移除" : "加入今日要完成"}">今日</button></span></div></div>
+    ${open ? `<div class="q-body">
+      <div class="actions">${timerHTML(q)}</div>
+      ${foldsHTML(q)}
+      <div class="actions">
+        <button class="btn sm${q.lastResult === "ok" && ago(q.lastReviewed) === "今天" ? " ok-on" : ""}" data-act="ok">会</button>
+        <button class="btn sm${q.lastResult === "part" && ago(q.lastReviewed) === "今天" ? " part-on" : ""}" data-act="part" title="大方向对，但细节说错或漏了">细节出错</button>
+        <button class="btn sm${q.lastResult === "bad" && ago(q.lastReviewed) === "今天" ? " bad-on" : ""}" data-act="bad">不会</button>
+        <span class="sep"></span>
+        <button class="btn ghost sm" data-act="shame">${q.shame ? "取消耻辱题" : "标为耻辱题"}</button>
+        <button class="btn ghost sm" data-act="edit">编辑</button>
+        <button class="btn ghost sm danger" data-act="del">删除</button>
+      </div>${historyHTML(q)}</div>` : ""}
+  </div>`;
+}
+function bindQuestions(root){ root.querySelectorAll(".q").forEach(bindOne); }
+function bindOne(el){
+  {
+    const q = DB.questions.find(x => x.id === el.dataset.id);
+    el.querySelector("[data-toggle]").onclick = e => {
+      if(e.target.closest("a, [data-flag]")) return;
+      UI.open.has(q.id) ? UI.open.delete(q.id) : UI.open.add(q.id);
+      rerenderOne(el, q);
+    };
+    el.querySelectorAll("[data-flag]").forEach(b => b.onclick = () => {
+      const k = b.dataset.flag; q[k] = !q[k]; persist();
+      if(UI.view === "today" || (UI.view === "bank" && UI.tab === "待重做" && k === "redo")){ const y = window.scrollY; render(); window.scrollTo(0, y); return; }
+      rerenderOne(el, q);
+      const t = [...app.querySelectorAll(".tab")].find(x => x.dataset.tab === "待重做"); if(t) t.querySelector(".n").textContent = DB.questions.filter(x => x.redo).length;
+      const n = app.querySelector(`.q[data-id="${q.id}"] [data-flag="${k}"]`); n && n.focus({preventScroll: true});
+    });
+    el.querySelectorAll("[data-act]").forEach(b => b.onclick = () => {
+      const a = b.dataset.act;
+      if(a === "ok" || a === "part" || a === "bad"){
+        const T = UI.timers[q.id];
+        markReview(q, a, T ? {s: Math.min(T.elapsed, T.limit)} : {});
+        stopTimer(q.id);
+        if(UI.view === "today"){ const y = window.scrollY; render(); window.scrollTo(0, y); }
+        else { rerenderOne(el, q); if(UI.view === "bank" && $("#tocSide")) refreshTocDot(q); }
+      }
+      else if(a === "tstart"){ startTimer(q.id, parseInt(el.querySelector("[data-tsel]").value) || 90); rerenderOne(el, q); }
+      else if(a === "tpause"){ const T = UI.timers[q.id]; if(T){ T.paused = !T.paused; rerenderOne(el, q); } }
+      else if(a === "tstop"){ stopTimer(q.id); rerenderOne(el, q); }
+      else if(a === "shame"){ q.shame = !q.shame; persist(); rerenderOne(el, q); }
+      else if(a === "edit"){ UI.editing = q.id; UI.bulk = false; renderEditor(); }
+      else if(a === "del"){ if(confirm("确定删除这道题吗？删除后不能恢复（启动时的自动备份里还有）。")){ DB.questions = DB.questions.filter(x => x.id !== q.id); persist(); render(); } }
+    });
+  }
+}
+function startTimer(id, limit){
+  stopTimer(id);
+  const T = UI.timers[id] = {limit, elapsed:0, paused:false};
+  T.iv = setInterval(() => {
+    if(T.paused) return;
+    T.elapsed++;
+    const left = T.limit - T.elapsed;
+    const c = document.getElementById("tc-" + id);
+    if(left <= 0){ timeUp(id); return; }
+    if(!c) return;
+    c.textContent = mmss(left);
+    c.className = "tclock" + (left <= T.limit * 0.25 ? " low" : "");
+  }, 1000);
+}
+function timeUp(id){
+  const T = UI.timers[id]; if(!T) return;
+  stopTimer(id);
+  const q = DB.questions.find(x => x.id === id); if(!q) return;
+  markReview(q, "timeout", {s: T.limit});
+  setStatus("时间到，已自动记为“超时作答”");
+  document.querySelectorAll(`.q[data-id="${id}"]`).forEach(el => {
+    const keep = [...el.querySelectorAll("details")].map(d => d.open);
+    const tmp = document.createElement("div"); tmp.innerHTML = qHTML(q); const fresh = tmp.firstElementChild;
+    el.replaceWith(fresh); fresh.querySelectorAll("details").forEach((d, i) => d.open = keep[i]); bindOne(fresh);
+    const tag = fresh.querySelector(".tag.res-timeout");
+    tag && tag.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches && tag.animate([{opacity:1},{opacity:.3},{opacity:1}], {duration:600, iterations:3});
+  });
+}
+function stopTimer(id){ const T = UI.timers[id]; if(T){ clearInterval(T.iv); delete UI.timers[id]; } }
+function refreshTocDot(q){
+  const i = TOC.findIndex(t => t.q === q); if(i < 0) return;
+  const d = app.querySelector(`#tocSide [data-toc="${i}"] .dot`); if(d) d.className = "dot" + (q.lastResult ? " " + resCls(q.lastResult) : "");
+}
+function rerenderOne(el, q){
+  const keepOpen = [...el.querySelectorAll("details")].map(d => d.open);
+  const tmp = document.createElement("div"); tmp.innerHTML = qHTML(q);
+  const fresh = tmp.firstElementChild; el.replaceWith(fresh);
+  fresh.querySelectorAll("details").forEach((d, i) => d.open = !!keepOpen[i]);
+  bindOne(fresh);
+}
+
+// ----- 编辑 / 新增 / 批量添加 -----
+function catOptions(sel){
+  return DB.categories.map(c => `<option${c === sel ? " selected" : ""}>${esc(c)}</option>`).join("") + `<option value="__new">＋ 新分类…</option>`;
+}
+function todayLabel(){ const d = new Date(); return (d.getMonth() + 1) + "/" + d.getDate(); }
+// 编辑已有题目：编辑框就插在这道题下面，不跳到页面顶部；新增题目、批量添加还用顶部的编辑区
+function editorBox(){
+  if(UI.editing && UI.editing !== "new" && !UI.bulk){
+    const card = app.querySelector(`.q[data-id="${UI.editing}"]`);
+    if(card){
+      app.querySelectorAll(".q-edit-host").forEach(h => { if(h.previousElementSibling !== card) h.remove(); });
+      let host = card.nextElementSibling;
+      if(!host || !host.classList.contains("q-edit-host")){ host = document.createElement("div"); host.className = "q-edit-host"; card.after(host); }
+      const top = $("#editor"); if(top) top.innerHTML = "";
+      return host;
+    }
+  }
+  app.querySelectorAll(".q-edit-host").forEach(h => h.remove());
+  return $("#editor");
+}
+function renderEditor(){
+  const box = editorBox(); if(!box) return;
+  if(!UI.editing){ box.innerHTML = ""; return; }
+  const isNew = UI.editing === "new";
+  const q = isNew ? newQ({category: "力扣", section: "自己加的", diff: "中"}) : DB.questions.find(x => x.id === UI.editing);
+  if(!q){ UI.editing = null; box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="panel"><h2>${isNew ? "添加题目" : "编辑题目"}</h2>
+    <label class="f">题目<input type="text" id="eText" value="${esc(q.text)}" placeholder="25. K 个一组翻转链表"></label>
+    <div class="grid2">
+      <label class="f">专题<input type="text" id="eTopic" list="topicList" value="${esc(q.topic || "")}" placeholder="选一个，或者写新的"><datalist id="topicList">${topicOrder().filter(t => t !== NO_TOPIC).map(t => `<option value="${esc(t)}">`).join("")}</datalist></label>
+      <label class="f">题单<input type="text" id="eSec" list="secList" value="${esc(q.section)}" placeholder="Hot100"><datalist id="secList">${[...new Set(DB.questions.map(x => x.section).filter(Boolean))].map(t => `<option value="${esc(t)}">`).join("")}</datalist></label>
+      <label class="f">难度<select id="eDiff">${[["易","简单"],["中","中等"],["难","困难"]].map(([v, l]) => `<option value="${v}"${v === q.diff ? " selected" : ""}>${l}</option>`).join("")}</select></label>
+      <label class="f">链接（选填）<input type="text" id="eLink" value="${esc(q.link)}" placeholder="https://leetcode.cn/problems/..."></label>
+      <label class="f">时间复杂度<input type="text" id="eTime" value="${esc(q.time || "")}" placeholder="O(n)"></label>
+      <label class="f">空间复杂度<input type="text" id="eSpace" value="${esc(q.space || "")}" placeholder="O(1)"></label>
+    </div>
+    <label class="f">一句话思路<input type="text" id="eGist" value="${esc(q.gist || "")}" placeholder="用一句话说清楚怎么做"></label>
+    <label class="f">关键词提示（你自己写，想不起来时先看这个）<textarea id="eKw" rows="2" placeholder="太慢 / 只证明内核活着 / 刷新不了中间设备">${esc(q.keywords)}</textarea></label>
+    <label class="f">我的错误回答（思路上的错误、错误的解答过程，支持 Markdown）<textarea id="eMis" data-md rows="4">${esc(q.mistakes || "")}</textarea></label>
+    <label class="f">答案（支持 Markdown）<textarea id="eAns" data-md rows="10">${esc(q.answer)}</textarea></label>
+    <label class="check"><input type="checkbox" id="eShame"${q.shame ? " checked" : ""}> 耻辱题</label>
+    <div class="actions"><span class="err" id="eErr"></span><span class="sep"></span>
+      <button class="btn" id="eCancel">取消</button><button class="btn primary" id="eSave">保存</button></div></div>`;
+  $("#eText").oninput = () => $("#eErr").textContent = "";
+  $("#eCancel").onclick = () => { UI.editing = null; renderEditor(); };
+  $("#eSave").onclick = () => {
+    const text = $("#eText").value.trim();
+    if(!text){ $("#eErr").textContent = "题目不能为空。"; $("#eText").focus(); return; }
+    Object.assign(q, {text, topic: $("#eTopic").value.trim(), section: $("#eSec").value.trim(), diff: $("#eDiff").value, link: $("#eLink").value.trim(),
+      time: $("#eTime").value.trim(), space: $("#eSpace").value.trim(), gist: $("#eGist").value.trim(),
+      keywords:$("#eKw").value.trim(), mistakes:$("#eMis").value.trim(), answer:$("#eAns").value, shame:$("#eShame").checked});
+    if(isNew){ q.createdAt = Date.now(); q.ord = Math.max(...DB.questions.map(x => x.ord || 0), 9999) + 1; DB.questions.push(q); }
+    persist(); UI.editing = null; UI.open.add(q.id); render(); setStatus(isNew ? "已添加" : "已保存");
+    if(!isNew){ const c = app.querySelector(`.q[data-id="${q.id}"]`); if(c) c.scrollIntoView({block: "nearest"}); }
+  };
+  $("#eText").focus({preventScroll: true});
+}
+function hookNewCat(sel){
+  sel.onchange = () => {
+    if(sel.value !== "__new") return;
+    const name = (prompt("新分类名称") || "").trim();
+    if(name && !DB.categories.includes(name)){ DB.categories.push(name); persist(); }
+    sel.innerHTML = catOptions(name || DB.categories[0]);
+  };
+}
+function newQ(p){
+  return Object.assign({id:uid(), text:"", category:"力扣", section:"", topic:"", diff:"中", gist:"", time:"", space:"", redo:false, today:false, keywords:"", mistakes:"", answer:"", link:"", source:"base", batch:"",
+    createdAt:Date.now(), shame:false, star:false, lastReviewed:null, lastResult:null, reviewCount:0, history:[]}, p);
+}
+
+// ================= 模拟面试 =================
+const MOCK_KEY = "lc-mock-config";
+function mockConfig(){
+  let c = null; try{ c = JSON.parse(localStorage.getItem(MOCK_KEY)); }catch(e){}
+  const def = {counts:{}, secs:90, lcSecs:1200, includeAdded:true};
+  const preset = {"力扣":2};
+  for(const cat of DB.categories) def.counts[cat] = preset[cat] ?? 0;
+  return Object.assign(def, c || {}, {counts: Object.assign(def.counts, (c && c.counts) || {})});
+}
+function pickFor(cat, n, includeAdded, taken, onlyChains){
+  const pool = DB.questions.filter(q => q.category === cat && q.level !== "细节" && (includeAdded || q.source !== "added") && !taken.has(q.id) && (!onlyChains || chainOf(q).length));
+  // 优先级：没解决的耻辱题 → 上次不会 → 上次细节出错 → 最久没复习（没复习过的最先）
+  const rank = q => (q.shame && q.lastResult !== "ok" ? 0 : 1) * 10 + (q.lastResult ? RANK_RES(q.lastResult) : 2);
+  const lv = q => q.level === "开口" ? 0 : 1;
+  pool.sort((a, b) => rank(a) - rank(b) || lv(a) - lv(b) || (a.lastReviewed || 0) - (b.lastReviewed || 0) || Math.random() - 0.5);
+  return pool.slice(0, n);
+}
+function renderMock(){
+  const M = UI.mock;
+  if(!M || M.phase === "setup"){
+    const c = mockConfig();
+    app.innerHTML = `<div class="panel" style="margin-top:22px"><h2>限时模拟</h2>
+      <p class="hint">像笔试一样限时做题：在 IDEA 或力扣里写，这里只计时。优先抽没做对的题，然后是最久没复习的，全部做完再统一对照。</p>
+      <div class="cat-counts">${DB.categories.map(cat => `<label>抽几题<input type="number" min="0" max="50" step="1" data-cat="${esc(cat)}" value="${c.counts[cat] || 0}"></label>`).join("")}</div>
+      <div class="grid2">
+        <label class="f" hidden>每题倒计时（秒）<input type="number" id="mSecs" min="10" step="10" value="${c.secs}"></label>
+        <label class="f">每题倒计时（秒）<input type="number" id="mLc" min="60" step="60" value="${c.lcSecs}"></label>
+      </div>
+      <label class="check" hidden><input type="checkbox" id="mAdded"${c.includeAdded ? " checked" : ""}> 也从“新增题目”里抽</label>
+      <label class="check"><input type="checkbox" id="mShuffle"> 打乱顺序</label>
+      <label class="check" hidden><input type="checkbox" id="mChain"${c.chain ? " checked" : ""}> 追问链模式：只抽有追问链的主问题，答完接着追问；上面的题数变成“每个分类抽几条链”（现在共 ${DB.questions.filter(q => chainOf(q).length).length} 条链）</label>
+      <label class="check" hidden><input type="checkbox" id="mSpeak"${c.speak ? " checked" : ""}> 小喇叭：每题自动把题目念出来（像面试官在问，听完就开口）</label>
+      <label class="check" hidden><input type="checkbox" id="mRec"${c.autoRec ? " checked" : ""}> 每题自动录音，对照答案时可以回放（录音只在本次页面里，刷新就没了，想留就点“下载”）</label>
+      <div class="actions"><span class="err" id="mErr"></span><span class="sep"></span><button class="btn primary" id="mStart">开始模拟</button></div></div>`;
+    $("#mStart").onclick = () => {
+      const counts = {}; app.querySelectorAll("[data-cat]").forEach(i => counts[i.dataset.cat] = Math.max(0, parseInt(i.value) || 0));
+      const cfg = {counts, secs:Math.max(10, parseInt($("#mSecs").value) || 90), lcSecs:Math.max(60, parseInt($("#mLc").value) || 1200), includeAdded:$("#mAdded").checked,
+        chain:$("#mChain").checked, speak:$("#mSpeak").checked, autoRec:$("#mRec").checked};
+      try{ localStorage.setItem(MOCK_KEY, JSON.stringify(cfg)); }catch(e){}
+      const taken = new Set(); let qs = [];
+      const ORDER = ["开场介绍", "面试真题", "实习", "项目", "Agent", "设计题", "八股", "力扣"];
+      const cats = [...DB.categories].sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
+      for(const cat of cats){ const got = pickFor(cat, counts[cat] || 0, cfg.includeAdded, taken, cfg.chain); got.forEach(q => taken.add(q.id)); qs.push(...got); }
+      if($("#mShuffle").checked){ for(let i = qs.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [qs[i], qs[j]] = [qs[j], qs[i]]; } }
+      if(!qs.length){ $("#mErr").textContent = cfg.chain ? "设置了题数的分类里没有带追问链的题。" : "至少给一个分类设置题数。"; return; }
+      startMock(qs, cfg, {});
+    };
+    return;
+  }
+  if(M.phase === "run") return renderRun();
+  renderMockReview();
+}
+function limitFor(q){ return q.category === "力扣" ? UI.mock.cfg.lcSecs : UI.mock.cfg.secs; }
+function fmt(s){ const a = Math.abs(s); return (s < 0 ? "-" : "") + String(Math.floor(a / 60)).padStart(2, "0") + ":" + String(a % 60).padStart(2, "0"); }
+// 开始一场模拟：追问链模式下，把每道主问题后面的追问按顺序展开；links[i] 记下第 i 题属于哪条链、第几层
+function startMock(heads, cfg, extra){
+  const ids = [], links = [], seen = new Set();
+  heads.forEach((h, c) => {
+    if(seen.has(h.id)) return;
+    const chain = (cfg.chain ? [h, ...chainOf(h)] : [h]).filter(x => !seen.has(x.id));
+    chain.forEach((q, d) => { seen.add(q.id); ids.push(q.id); links.push({chain: c, depth: d, total: chain.length}); });
+  });
+  UI.mock = Object.assign({phase:"run", qs:ids, links, idx:0, used:[], cfg, left:0, timer:null, paused:false, startedAt:Date.now(), recs:{}, marks:{}}, extra || {});
+  UI.view = "mock";
+  startQuestion();
+}
+function curLink(){ const M = UI.mock; return (M.links && M.links[M.idx]) || {chain: M.idx, depth: 0, total: 1}; }
+function startQuestion(){
+  const M = UI.mock; const q = DB.questions.find(x => x.id === M.qs[M.idx]);
+  M.limit = limitFor(q); M.left = M.limit; M.paused = false;
+  clearInterval(M.timer);
+  M.timer = setInterval(() => {
+    if(M.paused) return;
+    M.left--;
+    if(M.left <= 0){ nextQuestion(false, true); return; }
+    updateClock();
+  }, 1000);
+  render();
+  if(M.cfg.speak) speakQ(q, curLink().depth > 0);
+  if(M.cfg.autoRec) recStart(q.id);
+}
+function updateClock(){
+  const M = UI.mock, c = $("#clock"), bar = $("#barFill"); if(!c) return;
+  c.textContent = fmt(M.left);
+  c.className = "clock" + (M.left <= 10 ? " over" : M.left <= M.limit * 0.25 ? " low" : "");
+  bar.style.width = (100 * (M.limit - M.left) / M.limit) + "%";
+}
+function advance(to){
+  const M = UI.mock;
+  if(to >= M.qs.length){ clearInterval(M.timer); finishRun(); return; }
+  M.idx = to; startQuestion();
+}
+function nextQuestion(skipped, timedOut){
+  const M = UI.mock;
+  recStop(); speakStop();
+  M.used[M.idx] = {secs: timedOut ? M.limit : M.limit - M.left, skipped: !!skipped, timeout: !!timedOut};
+  advance(M.idx + 1);
+}
+// 卡住了：这一层记为“卡在这里”，同一条链后面的追问都不再问，直接跳到下一条链
+function stuckChain(){
+  const M = UI.mock, L = curLink();
+  recStop(); speakStop();
+  M.used[M.idx] = {secs: M.limit - M.left, stuck: true};
+  let j = M.idx + 1;
+  while(j < M.qs.length && M.links && M.links[j].chain === L.chain){ M.used[j] = {secs: 0, skipped: true, cut: true}; j++; }
+  advance(j);
+}
+function finishRun(){
+  const M = UI.mock;
+  recStop(); speakStop();
+  M.phase = "review";
+  DB.sessions = DB.sessions || [];
+  M.session = {id: "s" + Date.now().toString(36), start: M.startedAt || Date.now(), end: Date.now(), qids: M.qs.slice(),
+    used: M.used.map(u => u ? u.secs : 0), results: {}};
+  if(M.links && M.links.some(l => l.total > 1)) M.session.chains = chainSummary(M).map(s => ({head: s.head, total: s.total, reached: s.reached, stuck: s.stuck}));
+  DB.sessions.push(M.session);
+  M.marks = M.marks || {};
+  M.qs.forEach((id, i) => {
+    if(!(M.used[i] && M.used[i].timeout)) return;
+    const q = DB.questions.find(x => x.id === id); if(!q) return;
+    markReview(q, "timeout", {m:"mock", sid:M.session.id, s:M.used[i].secs});
+    M.session.results[id] = "timeout"; M.marks[id] = "timeout";
+  });
+  persist();
+  render();
+}
+// 每条追问链答到第几层：reached = 卡住那层或答完的层数
+function chainSummary(M){
+  const out = [];
+  (M.links || []).forEach((l, i) => {
+    if(l.depth === 0) out.push({head: M.qs[i], start: i, total: l.total, reached: 0, stuck: false, skipped: 0});
+    const s = out[out.length - 1], u = M.used[i] || {};
+    if(u.cut) return;
+    if(u.stuck){ s.stuck = true; s.reached = l.depth + 1; return; }
+    if(!s.stuck){ s.reached = l.depth + 1; if(u.skipped) s.skipped++; }
+  });
+  return out;
+}
+function renderRun(){
+  const M = UI.mock; const q = DB.questions.find(x => x.id === M.qs[M.idx]);
+  const L = curLink(), follow = L.depth > 0, inChain = L.total > 1;
+  const chainTag = follow ? `<span class="chain-tag">追问 ${L.depth} / ${L.total - 1}</span>` : inChain ? `<span class="chain-tag">主问题 · 后面还有 ${L.total - 1} 层追问</span>` : "";
+  app.innerHTML = `<div class="mock-stage">
+    <div class="mock-top"><span>第 ${M.idx + 1} / ${M.qs.length} 题 · ${esc(q.category)}${q.shame ? ' <span class="tag shame">耻辱题</span>' : ""}${chainTag}</span><span class="clock" id="clock">${fmt(M.left)}</span></div>
+    <div class="bar"><i id="barFill" style="width:0"></i></div>
+    <p class="mock-q">${follow ? '<span class="hint" style="font-size:14px;display:block;font-weight:400">面试官接着追问：</span>' : ""}${titleHTML(q).replace(/<span class="tag[^"]*"[^>]*>[^<]*<\/span>/g, "")}</p>
+    <p class="hint">${inChain ? "答不上来就点“卡住了”：这条链到此为止，对照时会显示卡在第几层。" : "去 IDEA 或力扣里写，写完点下一题。"}时间到会自动进入下一题，这道题记为“超时作答”。</p>
+    <div class="mock-actions">
+      <button class="btn ghost" id="mQuit">结束模拟</button>
+      <button class="btn" hidden id="mSpeakBtn" title="把题目念出来">🔊 朗读题目</button>
+      <button class="btn" hidden id="mRecBtn" title="快捷键 R">🎙 录音</button>
+      <button class="btn" id="mPause">${M.paused ? "继续" : "暂停"}</button>
+      ${inChain ? `<button class="btn" id="mStuck" title="快捷键 S">卡住了</button>` : `<button class="btn" id="mSkip">跳过</button>`}
+      <button class="btn primary" id="mNext">${M.idx + 1 === M.qs.length ? "答完了，去对照" : follow || inChain ? "答完了，继续 →" : "下一题 →"}</button>
+    </div></div>`;
+  updateClock(); updateRecUI();
+  $("#mSpeakBtn").onclick = () => speakQ(q, follow);
+  $("#mRecBtn").onclick = () => REC.mr ? recStop() : recStart(q.id);
+  $("#mPause").onclick = () => {
+    M.paused = !M.paused; $("#mPause").textContent = M.paused ? "继续" : "暂停";
+    if(REC.mr){ if(M.paused && REC.mr.state === "recording") REC.mr.pause(); else if(!M.paused && REC.mr.state === "paused") REC.mr.resume(); }
+  };
+  if(inChain) $("#mStuck").onclick = stuckChain; else $("#mSkip").onclick = () => nextQuestion(true);
+  $("#mNext").onclick = () => nextQuestion(false);
+  $("#mQuit").onclick = () => { if(confirm("结束这次模拟？已答的题会进入对照页。")){ clearInterval(M.timer); recStop(); speakStop(); M.used[M.idx] = {secs:M.limit - M.left, skipped:true}; M.qs = M.qs.slice(0, M.idx + 1); if(M.links) M.links = M.links.slice(0, M.idx + 1); finishRun(); } };
+}
+
+// ----- 小喇叭：用浏览器自带的语音朗读念题 -----
+function plainQ(q){ return q.text.replace(/[`*#>|]/g, "").replace(/\s+/g, " ").trim(); }
+function speakQ(q, follow){
+  if(!("speechSynthesis" in window)){ setStatus("这个浏览器不支持朗读"); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance((follow ? "追问：" : "") + plainQ(q));
+  u.lang = "zh-CN"; u.rate = 1;
+  const voices = speechSynthesis.getVoices();
+  const v = voices.find(x => /zh[-_]CN/i.test(x.lang)) || voices.find(x => /^zh/i.test(x.lang));
+  if(v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function speakStop(){ if("speechSynthesis" in window) speechSynthesis.cancel(); }
+if("speechSynthesis" in window){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices(); }
+
+// ----- 录音：每题一段，只存在本次页面内存里，对照时回放或下载 -----
+const REC = {stream: null, mr: null, qid: null};
+async function recStart(qid){
+  if(REC.mr) return;
+  if(!navigator.mediaDevices || !window.MediaRecorder){ setStatus("这个浏览器不支持录音"); return; }
+  try{ if(!REC.stream) REC.stream = await navigator.mediaDevices.getUserMedia({audio: true}); }
+  catch(e){ setStatus("没拿到麦克风权限，这题没录音：" + e.message); return; }
+  const M = UI.mock;
+  if(!M || M.phase !== "run" || M.qs[M.idx] !== qid || REC.mr) return;   // 等授权的时候已经换题了
+  const chunks = [], mr = new MediaRecorder(REC.stream);
+  REC.mr = mr; REC.qid = qid;
+  mr.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+  mr.onstop = () => {
+    const type = mr.mimeType || "audio/webm", blob = new Blob(chunks, {type});
+    const M2 = UI.mock;
+    if(M2 && blob.size){
+      M2.recs = M2.recs || {};
+      if(M2.recs[qid]) URL.revokeObjectURL(M2.recs[qid].url);
+      M2.recs[qid] = {url: URL.createObjectURL(blob), ext: /ogg/.test(type) ? "ogg" : /mp4|aac/.test(type) ? "m4a" : "webm"};
+      fillRecSlot(qid);
+    }
+    if(!M2 || M2.phase !== "run") recRelease();
+  };
+  if(M.paused) { mr.start(); mr.pause(); } else mr.start();
+  updateRecUI();
+}
+function recStop(){ if(REC.mr && REC.mr.state !== "inactive") REC.mr.stop(); REC.mr = null; REC.qid = null; updateRecUI(); }
+function recRelease(){ if(REC.mr) recStop(); if(REC.stream){ REC.stream.getTracks().forEach(t => t.stop()); REC.stream = null; } }
+function updateRecUI(){
+  const b = $("#mRecBtn"); if(!b) return;
+  const on = !!REC.mr;
+  b.className = "btn" + (on ? " rec-on" : "");
+  b.innerHTML = on ? '<span class="rec-dot"></span>停止录音' : "🎙 录音";
+}
+function recSlotHTML(q, i){
+  const r = UI.mock && UI.mock.recs && UI.mock.recs[q.id];
+  const d = new Date(UI.mock.startedAt || Date.now());
+  const name = `录音-${d.getMonth() + 1}月${d.getDate()}日-第${i + 1}题.${r ? r.ext : "webm"}`;
+  return `<div class="rec-slot" data-rec="${q.id}">${r ? `<span>我的回答：</span><audio controls preload="metadata" src="${r.url}"></audio><a href="${r.url}" download="${esc(name)}">下载</a>` : ""}</div>`;
+}
+function fillRecSlot(qid){
+  const s = app.querySelector(`[data-rec="${qid}"]`); if(!s) return;
+  const i = UI.mock.qs.indexOf(qid), q = DB.questions.find(x => x.id === qid); if(!q) return;
+  s.outerHTML = recSlotHTML(q, i);
+}
+
+function renderMockReview(){
+  const M = UI.mock;
+  const qs = M.qs.map(id => DB.questions.find(x => x.id === id)).filter(Boolean);
+  M.marks = M.marks || {};
+  const done = qs.filter(q => M.marks[q.id]).length;
+  const chains = M.links && M.links.some(l => l.total > 1) ? chainSummary(M) : [];
+  const chainHead = i => {
+    const s = chains.find(c => c.start === i); if(!s || s.total < 2) return "";
+    const txt = s.stuck ? `第 ${s.reached} 层卡住（共 ${s.total} 层）` : s.reached >= s.total ? `${s.total} 层全部答完${s.skipped ? `，其中跳过 ${s.skipped} 层` : ""}` : `答到第 ${s.reached} 层（共 ${s.total} 层）`;
+    return `<div class="chain-h">追问链 ${chains.indexOf(s) + 1}<span>${txt}</span></div>`;
+  };
+  const extraTags = i => {
+    const l = M.links && M.links[i], u = M.used[i] || {};
+    return (l && l.depth > 0 ? `<span class="chain-tag">追问 ${l.depth}</span>` : "") + (u.stuck ? `<span class="tag stuck">卡在这里</span>` : "") + (u.cut ? `<span class="tag cut">没追问到</span>` : "");
+  };
+  app.innerHTML = `<div class="panel" style="margin-top:22px"><h2>对照答案</h2>
+    <p class="hint">逐题展开关键词和答案，标“会”“细节出错”或“不会”，会更新这道题的上次复习时间。${chains.length ? "追问链按链分组，卡住的那层和没追问到的题也要对照着补上。" : ""}${Object.keys(M.recs || {}).length ? "有录音的题可以先听一遍自己的回答再对照。" : ""}已标 ${done} / ${qs.length}。</p></div>
+    ${qs.map((q, i) => `${chainHead(i)}<div class="q" data-mid="${q.id}">
+      <div class="q-head"><div class="q-title"><span class="num">${i + 1}</span>${titleHTML(q)}${extraTags(i)}</div><div class="q-meta">用时 <span class="used">${fmt(M.used[i] ? M.used[i].secs : 0)}</span>${M.used[i] && M.used[i].timeout ? " · 超时" : M.used[i] && M.used[i].skipped && !M.used[i].cut ? " · 跳过" : ""}</div></div>
+      <div class="q-body">${recSlotHTML(q, i)}${foldsHTML(q)}
+        <div class="actions">${M.used[i] && M.used[i].timeout ? `<span class="tag res-timeout" style="margin-left:0">超时作答 · 已自动记录</span>` : `<button class="btn sm${M.marks[q.id] === "ok" ? " ok-on" : ""}" data-m="ok">会</button><button class="btn sm${M.marks[q.id] === "part" ? " part-on" : ""}" data-m="part" title="大方向对，但细节说错或漏了">细节出错</button><button class="btn sm${M.marks[q.id] === "bad" ? " bad-on" : ""}" data-m="bad">不会</button>`}
+        <span class="sep"></span><button class="btn ghost sm" data-m="shame">${q.shame ? "取消耻辱题" : "标为耻辱题"}</button></div></div></div>`).join("")}
+    <div class="actions" style="margin-top:16px"><span class="sep"></span><button class="btn" id="mAgain">再来一轮</button><button class="btn primary" id="mDone">${M.fromLesson ? "完成，回到模板" : "完成，回到题库"}</button></div>`;
+  app.querySelectorAll("[data-mid]").forEach(el => {
+    const q = DB.questions.find(x => x.id === el.dataset.mid);
+    el.querySelectorAll("[data-m]").forEach(b => b.onclick = () => {
+      const keep = [...el.querySelectorAll("details")].map(d => d.open);
+      if(b.dataset.m === "shame"){ q.shame = !q.shame; persist(); }
+      else {
+        M.marks[q.id] = b.dataset.m;
+        const i = M.qs.indexOf(q.id);
+        markReview(q, b.dataset.m, {m:"mock", sid:M.session && M.session.id, s:M.used[i] ? M.used[i].secs : null});
+        if(M.session){ M.session.results[q.id] = b.dataset.m; persist(); }
+      }
+      renderMockReview();
+      const fresh = app.querySelector(`[data-mid="${q.id}"]`);
+      fresh.querySelectorAll("details").forEach((d, i) => d.open = keep[i]);
+    });
+  });
+  const leave = () => { Object.values(M.recs || {}).forEach(r => URL.revokeObjectURL(r.url)); };
+  $("#mAgain").onclick = () => { leave(); UI.mock = {phase:"setup"}; render(); };
+  $("#mDone").onclick = () => { leave(); const back = M.fromLesson; UI.mock = null; UI.view = back ? "lesson" : "bank"; UI.lesson = back || UI.lesson; render(); };
+}
+
+// ================= 课文 =================
+function lessonQs(l){
+  // 总纲这类课文直接挂指定题目（可以跨分类），按挂的顺序排
+  if(l.qids) return l.qids.map(id => DB.questions.find(q => q.id === id)).filter(Boolean);
+  return DB.questions.filter(q => q.category === l.category && l.sections.includes(q.section) && q.source !== "added");
+}
+// 和本课有关的追问链：主问题在本课里，或者链上有本课的题（比如面试真题的链）
+function lessonChains(l){
+  const ids = new Set(lessonQs(l).map(q => q.id));
+  return DB.questions.filter(h => chainOf(h).length && (ids.has(h.id) || chainOf(h).some(f => ids.has(f.id))));
+}
+function lessonReads(l){ return (DB.lessonLog || []).filter(x => x.id === l.id); }
+function lessonCard(l){
+  const qs = lessonQs(l), done = qs.filter(q => q.lastReviewed).length, bad = qs.filter(q => q.lastResult === "bad" || q.lastResult === "timeout").length, part = qs.filter(q => q.lastResult === "part").length;
+  const reads = lessonReads(l), last = reads.length ? reads[reads.length - 1].t : null;
+  const firstLine = (l.body.match(/^>\s*(.+)$/m) || [, ""])[1].replace(/[*`]/g, "");
+  return `<button class="lcard" data-lesson="${l.id}">
+    <span class="lc-title">${esc(l.title)}</span>
+    <span class="lc-quote">${esc(firstLine.slice(0, 70))}${firstLine.length > 70 ? "…" : ""}</span>
+    <span class="lc-meta">${last ? `上次默写 ${when(last)} · 共 ${reads.length} 次` : "还没默写过"}${qs.length ? ` · 相关题目 ${qs.length} 道` : ""}</span>
+  </button>`;
+}
+function renderLessons(){
+  const L = DB.lessons || [];
+  const l = UI.lesson && L.find(x => x.id === UI.lesson);
+  if(!l){
+    if(!L.length){ app.innerHTML = `<p class="hint" style="margin-top:24px">还没有模板。</p>`; return; }
+    const groups = [...new Set(L.map(x => x.category))];
+    app.innerHTML = `<div class="panel" style="margin-top:22px"><h2>模板</h2>
+      <p class="hint">ACM 的壳、算法结构和常用 API。先合上默写，再打开对照；每一篇都能改，自己踩的新坑直接加进去。</p></div>` +
+      groups.map(g => `<div class="group-h">${esc(g)}<span>${L.filter(x => x.category === g).length} 篇</span></div><div class="lgrid">${L.filter(x => x.category === g).map(lessonCard).join("")}</div>`).join("");
+    app.querySelectorAll("[data-lesson]").forEach(b => b.onclick = () => { UI.lesson = b.dataset.lesson; UI.lessonEdit = false; render(); });
+    return;
+  }
+  const qs = lessonQs(l), reads = lessonReads(l);
+  const readToday = reads.some(x => dayKey(x.t) === dayKey(Date.now()));
+  const idx = L.indexOf(l), prev = L[idx - 1], next = L[idx + 1];
+  app.innerHTML = `<div class="actions" style="margin-top:18px">
+      <button class="btn ghost sm" id="lBack">‹ 全部模板</button><span class="sep"></span>
+      ${prev ? `<button class="btn ghost sm" data-go="${prev.id}">‹ 上一篇</button>` : ""}${next ? `<button class="btn ghost sm" data-go="${next.id}">下一篇 ›</button>` : ""}
+    </div>
+    <article class="lesson">
+      <p class="hint">${esc(l.category)} · ${reads.length ? `上次默写 ${when(reads[reads.length - 1].t)} · 共 ${reads.length} 次` : "还没默写过"}</p>
+      <h1 class="l-title">${esc(l.title)}</h1>
+      ${UI.lessonEdit ? `<textarea id="lBody" data-md rows="28">${esc(l.body)}</textarea>
+        <div class="actions"><span class="sep"></span><button class="btn" id="lCancel">取消</button><button class="btn primary" id="lSave">保存</button></div>`
+      : `<div class="md l-body">${md(l.body)}</div>`}
+      <div class="actions l-actions">
+        <button class="btn${readToday ? " ok-on" : " primary"}" id="lRead">${readToday ? "今天默写过，再记一次" : "默写过了，记一次"}</button>
+        <button class="btn" id="lMock"${qs.length ? "" : " hidden"}>用相关题目限时模拟</button>
+        ${lessonChains(l).length ? `<button class="btn" id="lChain" title="像真实面试一样，答完主问题接着往下追问">本课追问链（${lessonChains(l).length} 条，抽 2 条）</button>` : ""}
+        <span class="sep"></span>
+        ${UI.lessonEdit ? "" : `<button class="btn ghost sm" id="lEdit">编辑</button>`}
+      </div>
+    </article>
+    <nav class="toc-side" id="tocSide" aria-label="模板目录"><div class="toc-h"><span>目录</span><button type="button" class="toc-fold" id="tocFold" title="折叠目录（Ctrl+Shift+L）">« 折叠</button><button type="button" class="toc-x" id="tocX" aria-label="关闭目录">×</button></div><ol class="toc-list"></ol></nav>
+    ${qs.length ? "" : "<!--"}<div class="group-h" id="lPractice">相关题目<span>${qs.length} 题 · 已练 ${qs.filter(q => q.lastReviewed).length}</span></div>${qs.length ? "" : "-->"}
+    <div id="lQs">${(l.qids ? [...new Set(qs.map(q => q.section))] : l.sections).map((sec, _i, secs) => { const sq = qs.filter(q => q.section === sec && q.level !== "细节").sort((a, b) => (a.level === "开口" ? 0 : 1) - (b.level === "开口" ? 0 : 1)); return sq.length ? (secs.length > 1 ? `<div class="sub-h">${esc(sec)}</div>` : "") + sq.map(qHTML).join("") : ""; }).join("")}
+    ${qs.some(q => q.level === "细节") ? `<div class="group-h" id="lDetail">低频细节<span>真实面试很少问，查着用，不进模拟面试 · ${qs.filter(q => q.level === "细节").length} 题</span></div>` + qs.filter(q => q.level === "细节").map(qHTML).join("") : ""}</div>`;
+  $("#lBack").onclick = () => { UI.lesson = null; render(); };
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { UI.lesson = b.dataset.go; UI.lessonEdit = false; render(); });
+  $("#lRead").onclick = () => { DB.lessonLog = DB.lessonLog || []; DB.lessonLog.push({id: l.id, t: Date.now()}); persist(); render(); setStatus("已记一次默写"); };
+  const rank = q => (q.shame && q.lastResult !== "ok" ? 0 : 1) * 10 + (q.lastResult ? RANK_RES(q.lastResult) : 2);
+  const byNeed = list => [...list].sort((a, b) => rank(a) - rank(b) || (a.lastReviewed || 0) - (b.lastReviewed || 0) || Math.random() - 0.5);
+  $("#lMock").onclick = () => {
+    const pick = byNeed(qs.filter(q => q.level !== "细节")).slice(0, 5);
+    if(!pick.length) return;
+    startMock(pick, Object.assign({}, mockConfig(), {chain: false}), {fromLesson: l.id});
+  };
+  if($("#lChain")) $("#lChain").onclick = () => startMock(byNeed(lessonChains(l)).slice(0, 2), Object.assign({}, mockConfig(), {chain: true}), {fromLesson: l.id});
+  if(UI.lessonEdit){
+    $("#lCancel").onclick = () => { UI.lessonEdit = false; render(); };
+    $("#lSave").onclick = () => { l.body = $("#lBody").value; persist(); UI.lessonEdit = false; render(); setStatus("模板已保存"); };
+  } else $("#lEdit").onclick = () => { UI.lessonEdit = true; render(); };
+  bindQuestions($("#lQs"));
+  renderEditor();
+  buildToc();
+}
+// 课文目录：从正文的标题自动生成（## → 一级，### → 二级）
+let TOC = [];
+function buildToc(){
+  TOC = [];
+  const body = app.querySelector(".l-body"), side = $("#tocSide");
+  if(!side) return;
+  const hs = body ? [...body.querySelectorAll(":scope > h3, :scope > h4")] : [];
+  hs.forEach((h, i) => { h.id = "sec-" + i; TOC.push({el: h, lv: h.tagName === "H3" ? 1 : 2, text: h.textContent}); });
+  // 本课练习：整组 + 每个分组，看题时也能直接跳
+  const pr = $("#lPractice");
+  if(pr){
+    TOC.push({el: pr, lv: 1, text: "相关题目（" + (pr.querySelector("span") || {}).textContent + "）"});
+    app.querySelectorAll("#lQs .sub-h").forEach(h => TOC.push({el: h, lv: 2, text: h.textContent}));
+  }
+  const dt = $("#lDetail");
+  if(dt) TOC.push({el: dt, lv: 1, text: "低频细节（" + dt.querySelector("span").textContent.split("·").pop().trim() + "）"});
+  if(!TOC.length){ side.remove(); return; }
+  side.querySelector(".toc-list").innerHTML = TOC.map((t, i) => `<li class="lv${t.lv}"><button type="button" data-toc="${i}">${esc(t.text)}</button></li>`).join("");
+  side.querySelectorAll("[data-toc]").forEach(b => b.onclick = () => {
+    const t = TOC[+b.dataset.toc]; if(!t) return;
+    t.el.scrollIntoView({block: "start"});
+    side.classList.remove("open");
+  });
+  $("#tocX").onclick = () => side.classList.remove("open");
+  updateToc();
+}
+function updateToc(){
+  const side = $("#tocSide");
+  if(!side || !TOC.length || !TOC[0].el || !TOC[0].el.isConnected) return;
+  let cur = 0;
+  for(let i = 0; i < TOC.length; i++){ const el = TOC[i].el; if(el && el.getBoundingClientRect().top < 90) cur = i; else if(el) break; }
+  const g = TOC[cur].g;
+  if(g != null) side.querySelectorAll(".lv2").forEach(li => li.classList.toggle("show", +li.dataset.g === g));
+  const head = g != null ? TOC.findIndex(t => t.lv === 1 && t.g === g) : cur;
+  side.querySelectorAll("[data-toc]").forEach(b => b.classList.toggle("on", +b.dataset.toc === cur || +b.dataset.toc === head));
+  const on = side.querySelector(`[data-toc="${cur}"]`);
+  if(on && side.scrollHeight > side.clientHeight){
+    const r = on.getBoundingClientRect(), sr = side.getBoundingClientRect();
+    if(r.top < sr.top || r.bottom > sr.bottom) side.scrollTop += r.top - sr.top - sr.height / 2;
+  }
+}
+
+// ================= 练习记录 =================
+function allEntries(){
+  const out = [];
+  for(const q of DB.questions) for(const e of (q.history || [])) out.push({q, e});
+  return out;
+}
+function renderRecords(){
+  const entries = allEntries();
+  const byDay = new Map();
+  for(const x of entries){ const k = dayKey(x.e.t); if(!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(x); }
+  const sessions = DB.sessions || [];
+  const now = new Date();
+  if(!UI.recMonth){ UI.recMonth = {y: now.getFullYear(), m: now.getMonth()}; }
+  if(!UI.recDay){ UI.recDay = dayKey(Date.now()); }
+  const {y, m} = UI.recMonth;
+  const first = new Date(y, m, 1), startDow = (first.getDay() + 6) % 7, daysIn = new Date(y, m + 1, 0).getDate();
+  let cells = "";
+  for(let i = 0; i < startDow; i++) cells += `<span class="cal-pad"></span>`;
+  for(let d = 1; d <= daysIn; d++){
+    const k = `${y}/${pad2(m + 1)}/${pad2(d)}`, list = byDay.get(k) || [];
+    const n = new Set(list.map(x => x.q.id)).size;
+    const lvl = n === 0 ? 0 : n < 5 ? 1 : n < 15 ? 2 : 3;
+    cells += `<button class="cal-d lv${lvl}${k === UI.recDay ? " sel" : ""}${k === dayKey(Date.now()) ? " today" : ""}" data-day="${k}" title="${k}：${n} 题"><span>${d}</span>${n ? `<i>${n}</i>` : ""}</button>`;
+  }
+  const dayList = (byDay.get(UI.recDay) || []).sort((a, b) => a.e.t - b.e.t);
+  const daySessions = sessions.filter(s => dayKey(s.start) === UI.recDay);
+  const dayReads = (DB.lessonLog || []).filter(x => dayKey(x.t) === UI.recDay);
+  const uniq = new Set(dayList.map(x => x.q.id)).size, okN = dayList.filter(x => x.e.r === "ok").length;
+  const totalDays = byDay.size, totalQ = new Set(entries.map(x => x.q.id)).size;
+  app.innerHTML = `<div class="panel" style="margin-top:22px">
+    <div class="actions"><h2 style="margin-right:auto">练习记录</h2>
+      <span class="hint">累计练习 ${totalDays} 天 · 练过 ${totalQ} 道题 · 共 ${entries.length} 次</span></div>
+    <div class="actions"><button class="btn sm" id="calPrev">‹ 上个月</button><strong>${y} 年 ${m + 1} 月</strong><button class="btn sm" id="calNext">下个月 ›</button><span class="sep"></span><button class="btn ghost sm" id="calToday">回到今天</button></div>
+    <div class="cal"><span class="cal-h">一</span><span class="cal-h">二</span><span class="cal-h">三</span><span class="cal-h">四</span><span class="cal-h">五</span><span class="cal-h">六</span><span class="cal-h">日</span>${cells}</div>
+  </div>
+  <div class="group-h">${UI.recDay}<span>${uniq ? `练了 ${uniq} 道 · 会 ${okN} 次 · 细节出错 ${dayList.filter(x => x.e.r === "part").length} 次 · 不会 ${dayList.filter(x => x.e.r === "bad").length} 次${dayList.some(x => x.e.r === "timeout") ? ` · 超时 ${dayList.filter(x => x.e.r === "timeout").length} 次` : ""}` : ""}</span></div>
+  ${dayReads.map(x => { const l = (DB.lessons || []).find(y => y.id === x.id); return l ? `<div class="sess read">${hm(x.t)} 默写模板《${esc(l.title)}》</div>` : ""; }).join("")}
+  ${daySessions.map(s => {
+    const rs = Object.values(s.results || {}), ok = rs.filter(r => r === "ok").length, part = rs.filter(r => r === "part").length, tout = rs.filter(r => r === "timeout").length;
+    const dur = Math.round((s.end - s.start) / 1000);
+    return `<div class="sess">${hm(s.start)} 模拟面试一场：${s.qids.length} 题，已对照 ${rs.length} 题，会 ${ok} 道${part ? `，细节出错 ${part} 道` : ""}${tout ? `，超时 ${tout} 道` : ""}，用时 ${mmss(dur)}</div>`;
+  }).join("")}
+  ${dayList.length ? `<div id="dayList">${dayList.map(x => `<div class="rec-row" data-id="${x.q.id}">
+      <span class="rec-t">${hm(x.e.t)}</span>
+      <span class="tag res-${resCls(x.e.r)}">${resLabel(x.e.r)}</span>
+      <span class="rec-q">${titleHTML(x.q)}<span class="rec-sub">${esc(x.q.category)}${x.e.m === "mock" ? " · 限时模拟" : " · 平时练习"}${x.e.s != null ? " · 用时 " + mmss(x.e.s) : ""}</span></span>
+    </div>`).join("")}</div>` : `<p class="hint">${UI.recDay === dayKey(Date.now()) ? "今天还没有练习记录。去题库里练几道，标“会”“细节出错”或“不会”就会出现在这里。" : "这一天没有练习。"}</p>`}
+  <div id="recDetail"></div>`;
+  app.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { UI.recDay = b.dataset.day; render(); });
+  $("#calPrev").onclick = () => { UI.recMonth = m === 0 ? {y: y - 1, m: 11} : {y, m: m - 1}; render(); };
+  $("#calNext").onclick = () => { UI.recMonth = m === 11 ? {y: y + 1, m: 0} : {y, m: m + 1}; render(); };
+  $("#calToday").onclick = () => { UI.recMonth = null; UI.recDay = null; render(); };
+  app.querySelectorAll(".rec-row").forEach(r => r.onclick = e => {
+    if(e.target.closest("a")) return;
+    const q = DB.questions.find(x => x.id === r.dataset.id);
+    UI.open.add(q.id);
+    const box = $("#recDetail");
+    box.innerHTML = `<div class="group-h">题目详情<span>可以直接在这里再练一次</span></div>` + qHTML(q);
+    bindQuestions(box);
+    box.scrollIntoView({behavior: "smooth", block: "start"});
+  });
+}
+
+// ================= 导入 / 导出 =================
+function toMarkdown(){
+  const out = ["# 力扣笔记", "", "## 目录", ""];
+  const gs = topicOrder().map(t => [t, DB.questions.filter(q => (q.topic || NO_TOPIC) === t)]).filter(x => x[1].length);
+  for(const [t, qs] of gs) out.push(`- ${t}（${qs.length}）：${qs.map(q => q.text).join("、")}`);
+  for(const [t, qs] of gs){
+    out.push("", `## ${t}`);
+    for(const q of qs){
+      out.push("", `### ${q.link ? `[${q.text}](${q.link})` : q.text}`, "");
+      out.push(`> ${q.gist || ""}　时间 ${q.time || "-"}，空间 ${q.space || "-"}${q.lastResult ? "，" + resLabel(q.lastResult) : ""}`);
+      if(q.keywords) out.push("", "**关键词**", "", "```text", q.keywords, "```");
+      if(q.mistakes) out.push("", "**我的错误**", "", q.mistakes);
+      if(q.answer) out.push("", "**题解**", "", q.answer);
+    }
+  }
+  return out.join("\n") + "\n";
+}
+function download(name, text, type){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function renderIO(){
+  const stamp = dayKey(Date.now()).replace(/\//g, "");
+  app.innerHTML = `<div class="panel" style="margin-top:22px"><h2>导出成 Markdown</h2>
+    <p class="hint">按专题排好、带目录的一个文件，可以用 Typora 打开，或者放进 GitHub 仓库。图片在 images 文件夹里，要一起复制过去才能显示。</p>
+    <div class="actions"><button class="btn primary" id="mdExport">导出 Markdown</button></div></div>
+    <div class="panel"><h2>备份与恢复</h2>
+    <p class="hint">数据实时保存在软件文件夹里的 data.json，每次启动还会自动备份到 backups 文件夹（保留最近 20 份）。这里可以手动导出一份，或者从备份恢复。</p>
+    <div class="actions"><button class="btn" id="exportBtn">导出全部数据（JSON）</button>
+      <label class="btn" style="display:inline-block">从 JSON 恢复…<input type="file" id="jsonFile" accept=".json" hidden></label></div>
+    <p class="hint">共 ${DB.questions.length} 道题，其中练过 ${DB.questions.filter(q => q.lastReviewed).length} 道。</p></div>`;
+  $("#mdExport").onclick = () => download(`力扣笔记-${stamp}.md`, toMarkdown(), "text/markdown;charset=utf-8");
+  $("#exportBtn").onclick = () => download(`力扣刷题-${stamp}.json`, JSON.stringify(DB, null, 1), "application/json");
+  $("#jsonFile").onchange = async e => {
+    const f = e.target.files[0]; if(!f) return;
+    try{
+      const obj = JSON.parse(await f.text());
+      if(!Array.isArray(obj.questions)) throw new Error("文件里没有 questions 列表");
+      if(!confirm(`用这个备份替换当前全部数据？备份里有 ${obj.questions.length} 道题。当前数据会被覆盖（启动时的自动备份仍在）。`)) return;
+      const rev = DB._rev; DB = obj; DB._rev = rev;   // 版本号沿用当前文件的，否则会被当成冲突
+      DB.categories = DB.categories || ["力扣"];
+      persist(); render();
+    }catch(err){ alert("恢复失败：" + err.message); }
+  };
+}
+
+// ----- 错误回答行内编辑 -----
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-mis]"); if(!b) return;
+  const box = b.closest("[data-id], [data-mid]"); if(!box) return;
+  const id = box.dataset.id || box.dataset.mid, q = DB.questions.find(x => x.id === id); if(!q) return;
+  const act = b.dataset.mis;
+  if(act === "save"){ q.mistakes = box.querySelector("[data-misbox]").value.trim(); persist(); setStatus("错误回答已保存"); }
+  UI.misEdit = act === "edit" ? id : null;
+  const keep = [...box.querySelectorAll("details")].map(d => d.open);
+  if(box.dataset.mid){ renderMockReview(); const f = app.querySelector(`[data-mid="${id}"]`); f && f.querySelectorAll("details").forEach((d, i) => d.open = keep[i] || (d.classList.contains("fold-mis") && UI.misEdit === id)); }
+  else { app.querySelectorAll(`.q[data-id="${id}"]`).forEach(el => { const tmp = document.createElement("div"); tmp.innerHTML = qHTML(q); const fresh = tmp.firstElementChild; el.replaceWith(fresh); fresh.querySelectorAll("details").forEach((d, i) => d.open = keep[i] || (d.classList.contains("fold-mis") && UI.misEdit === id)); bindOne(fresh); }); }
+  if(UI.misEdit === id){ const t = app.querySelector(`[data-id="${id}"] [data-misbox], [data-mid="${id}"] [data-misbox]`); if(t){ t.setAttribute("data-focus", ""); t._vd ? t._vd.focus() : t.focus(); } }
+});
+
+// ================= 启动 =================
+(async () => {
+  try{ await loadDB(); setStatus(`共 ${DB.questions.length} 题`); applyHash(); render(); }
+  catch(e){ app.innerHTML = `<p class="err" style="margin-top:24px">读取题库失败：${esc(e.message)}。请用启动脚本打开（不要直接双击 index.html）。</p>`; }
+})();
+document.addEventListener("keydown", e => {
+  if(UI.view === "mock" && UI.mock && UI.mock.phase === "run" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable){
+    if(e.key === "ArrowRight" || e.key === "Enter"){ e.preventDefault(); nextQuestion(false); }
+    if(e.key === " "){ e.preventDefault(); $("#mPause").click(); }
+    if((e.key === "r" || e.key === "R") && $("#mRecBtn")){ e.preventDefault(); $("#mRecBtn").click(); }
+    if((e.key === "s" || e.key === "S") && $("#mStuck")){ e.preventDefault(); $("#mStuck").click(); }
+  }
+});
+</script>
+</body>
+</html>
